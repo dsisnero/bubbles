@@ -231,14 +231,40 @@ module Bubbles
     end
 
     # CursorStyle is the style for real and virtual cursors.
-    # Ported exactly from Go: vendor/bubbles/textarea/textarea.go:148
+    # Ported exactly from Go: vendor/bubbles/textarea/textarea.go:171
     struct CursorStyle
-      property color : String? # TODO: Use proper color type
-      property shape : String  # TODO: Use proper CursorShape enum
-      property blink : Bool    # ameba:disable Naming/QueryBoolMethods
+      # Color styles the cursor block. Go types this as `lipgloss.TerminalColor`,
+      # so any color the style system understands is accepted; `NoColor`
+      # (the zero value) leaves the cursor unstyled like Go's nil color.
+      property color : Lipgloss::Color | Lipgloss::NoColor
+
+      # Shape is the cursor shape. The following shapes are available:
+      #
+      # - `Tea::CursorStyle::Block`
+      # - `Tea::CursorStyle::Underline`
+      # - `Tea::CursorStyle::Bar`
+      #
+      # This is only used for real cursors.
+      property shape : Tea::CursorStyle
+
+      property blink : Bool # ameba:disable Naming/QueryBoolMethods
       property blink_speed : Time::Span
 
-      def initialize(@color = nil, @shape = "block", @blink = false, @blink_speed = 500.milliseconds)
+      def initialize(
+        color : String | Lipgloss::Color | Lipgloss::NoColor = Lipgloss::NoColor.new,
+        @shape = Tea::CursorStyle::Block,
+        @blink = false,
+        @blink_speed = 500.milliseconds,
+      )
+        @color = CursorStyle.coerce_color(color)
+      end
+
+      def color=(value : String)
+        @color = CursorStyle.coerce_color(value)
+      end
+
+      protected def self.coerce_color(color : String | Lipgloss::Color | Lipgloss::NoColor) : Lipgloss::Color | Lipgloss::NoColor
+        color.is_a?(String) ? Lipgloss.color(color) : color
       end
     end
 
@@ -365,7 +391,7 @@ module Bubbles
 
       cursor = CursorStyle.new(
         color: "7",
-        shape: "block",
+        shape: Tea::CursorStyle::Block,
         blink: true
       )
       Styles.new(focused, blurred, cursor)
@@ -699,11 +725,7 @@ module Bubbles
           return
         end
 
-        if color = @styles.cursor.color
-          @virtual_cursor.style = Lipgloss::Style.new.foreground(color)
-        else
-          @virtual_cursor.style = Lipgloss::Style.new
-        end
+        @virtual_cursor.style = Lipgloss::Style.new.foreground(@styles.cursor.color)
 
         if @styles.cursor.blink
           if @styles.cursor.blink_speed > 0.seconds
@@ -1640,15 +1662,19 @@ module Bubbles
       end
 
       # Paste is a command for pasting from the clipboard into the text input.
-      # Ported exactly from Go: vendor/bubbles/textarea/textarea.go:1691
+      # Ported exactly from Go: vendor/bubbles/textarea/textarea.go:2060
+      #
+      # Go reads the system clipboard synchronously (`clipboard.ReadAll`) and
+      # returns either `pasteMsg` or `pasteErrMsg`; `EasyClip` is this port's
+      # equivalent of `atotto/clipboard` (see `TextInput.paste`).
       def self.paste : Tea::Cmd
-        # TODO: Implement clipboard reading
-        # str, err = clipboard.read_all
-        # if err != nil
-        #   return PasteErrMsg.new(err)
-        # end
-        # return PasteMsg.new(str.chars)
-        -> { PasteMsg.new([] of Char).as(Tea::Msg?) }
+        -> : Tea::Msg? do
+          begin
+            PasteMsg.new(EasyClip.paste.chars).as(Tea::Msg?)
+          rescue ex
+            PasteErrMsg.new(ex).as(Tea::Msg?)
+          end
+        end
       end
 
       # wrap performs word wrapping on the given runes.
@@ -1989,36 +2015,39 @@ module Bubbles
         )
       end
 
-      private def cursor_style(shape : String, blink : Bool) : Tea::CursorStyle
-        base = case shape.downcase
-               when "underline"
-                 Tea::CursorStyle::Underline
-               when "bar"
-                 Tea::CursorStyle::Bar
-               else
-                 Tea::CursorStyle::Block
-               end
+      # cursor_style maps the configured shape (plus blinking) onto the shape
+      # `tea.Cursor` reports. Go keeps `Blink` as its own cursor field; this
+      # port's `Tea::Cursor` folds it into the shape enum, so the blinking
+      # variants are selected here.
+      private def cursor_style(shape : Tea::CursorStyle, blink : Bool) : Tea::CursorStyle
+        return shape unless blink
 
-        return base unless blink
-        case base
+        case shape
         when Tea::CursorStyle::Underline
           Tea::CursorStyle::UnderlineBlinking
         when Tea::CursorStyle::Bar
           Tea::CursorStyle::BarBlinking
-        else
+        when Tea::CursorStyle::Block
           Tea::CursorStyle::BlockBlinking
+        else
+          # Already a blinking (or hidden) variant: keep the caller's shape.
+          shape
         end
       end
 
-      private def cursor_color(raw : String?) : Colorful::Color?
-        return nil unless raw
+      # cursor_color converts the configured `lipgloss` color into the
+      # `Colorful::Color` that `Tea::Cursor` carries. Indexed and named colors
+      # keep the xterm palette mapping this port already used for string specs.
+      private def cursor_color(color : Lipgloss::Color | Lipgloss::NoColor) : Colorful::Color?
+        return nil unless color.is_a?(Lipgloss::Color)
 
-        if raw.starts_with?('#')
-          return Colorful::Color.hex(raw)
+        case color.type
+        when Lipgloss::Color::Type::RGB
+          r, g, b = color.value.as(Tuple(Int32, Int32, Int32))
+          return Colorful::Color.new(r.to_f64 / 255.0, g.to_f64 / 255.0, b.to_f64 / 255.0)
+        else
+          idx = color.value.as(Int32)
         end
-
-        idx = raw.to_i?
-        return nil unless idx
 
         if idx <= 15
           ansi16 = {

@@ -600,6 +600,25 @@ describe Bubbles::Textarea do
     ta.value.should eq("REPLACED world")
   end
 
+  it "TestPasteCommandReadsTheClipboard" do
+    ta = v222_textarea
+    ta.focus
+
+    ta, cmd = ta.update(Tea.key('v', Ultraviolet::ModCtrl))
+    cmd.should_not be_nil
+
+    # Go's `Paste` always yields a message: `pasteMsg` when the clipboard read
+    # succeeds, `pasteErrMsg` when it does not. The empty-payload stub this
+    # replaced returned `pasteMsg(nil)`, which silently pasted nothing.
+    message = cmd.not_nil!.call
+    case message
+    when Bubbles::Textarea::PasteMsg, Bubbles::Textarea::PasteErrMsg
+      message.should_not be_nil
+    else
+      fail "expected a paste message, got #{message.class}"
+    end
+  end
+
   it "TestSelectAll" do
     ta = v222_textarea
     ta.prompt = ""

@@ -285,9 +285,6 @@ module Bubbles
       property use_virtual_cursor : Bool # ameba:disable Naming/QueryBoolMethods
       property virtual_cursor : Cursor::Model
 
-      # TODO: rune sanitizer
-      # TODO: styles
-
       # New creates a new model with default settings.
       def initialize
         @prompt = "> "

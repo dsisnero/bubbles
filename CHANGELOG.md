@@ -4,6 +4,21 @@ All notable user-facing changes to this project will be documented in this file.
 
 Changes are grouped by release date and category. Only user-facing changes are included — internal refactors, test updates, and CI changes are omitted.
 
+## [Unreleased]
+
+### Fixed
+- **Textarea clipboard paste** — `Textarea.paste` returned an empty `PasteMsg`,
+  so the `ctrl+v` binding silently pasted nothing. It now reads the system
+  clipboard through `EasyClip` (this port's `atotto/clipboard` equivalent) and
+  returns `PasteErrMsg` when the read fails, as upstream does.
+
+### Changed
+- **Textarea cursor styles** — `CursorStyle#shape` is a `Tea::CursorStyle`
+  (`Block`/`Underline`/`Bar`) instead of a string, and `#color` is a
+  `Lipgloss::Color | Lipgloss::NoColor` (strings are still accepted by the
+  initializer and setter), matching Go's `tea.CursorShape` and
+  `lipgloss.TerminalColor`.
+
 ## [2.2.2] - 2026-11-24
 
 Release aligned with upstream `charmbracelet/bubbles` **v2.2.2** (`0c1a491`).

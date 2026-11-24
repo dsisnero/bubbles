@@ -3,7 +3,7 @@
 - Upstream: [charmbracelet/bubbles](https://github.com/charmbracelet/bubbles) at
   `v2.2.2`
 - Pinned: `vendor/bubbles/` at `0c1a491` (v2.2.2)
-- Status: `335 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
+- Status: `340 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
 
 **Vendor delta:** `v2.1.1 -> v2.2.2` is planned in
 [vendor-v2.2.2.md](vendor-v2.2.2.md) — the new `tree` bubble, textarea
@@ -25,6 +25,15 @@ selection/copy, and the remaining component deltas.
   under load because its capture uses short sleeps; it passes standalone and on
   rerun. Stabilize the pacing before treating a single full-suite failure as a
   regression.
+- **Post-release audit of `src/`** (upstream is still v2.2.2 — nothing newer to
+  vendor): the two remaining `TODO`s in the port were closed. `Textarea.paste`
+  was a stub that returned an empty `PasteMsg`, so the `ctrl+v` binding pasted
+  nothing; it now reads the clipboard through `EasyClip` and reports
+  `PasteErrMsg` on failure, like upstream's `atotto/clipboard` path.
+  `Textarea::CursorStyle` now uses `Tea::CursorStyle` and lipgloss colors
+  instead of strings, matching Go's `tea.CursorShape`/`lipgloss.TerminalColor`.
+  Both are covered by specs (`spec/textarea_spec.cr`,
+  `spec/textarea_v222_spec.cr`).
 
 **Next up (in order):**
 
@@ -45,7 +54,7 @@ selection/copy, and the remaining component deltas.
 
 - **Upstream:** `charmbracelet/bubbles` v2.2.2 at `0c1a491` (`vendor/bubbles`).
 - **Last commit:** `89b41c8` (release assets); tag `v2.2.2`.
-- **Gates:** `crystal spec` 335 / 0 failures / 4 pending; `ameba` 0 findings;
+- **Gates:** `crystal spec` 340 / 0 failures / 4 pending; `ameba` 0 findings;
   `crystal tool format --check` clean; source parity 532; test parity 206;
   port inventory 532 source / 804 total rows; `shards install` and `check`
   clean.

@@ -40,6 +40,49 @@ def normalized_view(str : String) : String
 end
 
 describe Bubbles::Textarea do
+  describe "cursor style" do
+    # Go's DefaultStyles: CursorStyle{Color: lipgloss.Color("7"), Blink: true}
+    # with the shape left at tea.CursorBlock.
+    it "defaults to color 7, block shape and blinking" do
+      cursor = Bubbles::Textarea.default_styles(false).cursor
+      cursor.color.should eq(Lipgloss.color("7"))
+      cursor.shape.should eq(Tea::CursorStyle::Block)
+      cursor.blink.should be_true
+    end
+
+    it "accepts string colors and lipgloss colors" do
+      ta = new_textarea
+      ta.styles.cursor.color = "#ff0000"
+      ta.styles.cursor.color.should eq(Lipgloss.color("#ff0000"))
+
+      ta.styles.cursor.color = Lipgloss.color("240")
+      ta.styles.cursor.color.should eq(Lipgloss.color("240"))
+    end
+
+    it "reports the shape and blink state on the real cursor" do
+      ta = new_textarea
+      ta.set_virtual_cursor(false)
+      ta.focus
+
+      ta.styles.cursor.shape = Tea::CursorStyle::Underline
+      ta.styles.cursor.blink = true
+      ta.cursor.not_nil!.style.should eq(Tea::CursorStyle::UnderlineBlinking)
+
+      ta.styles.cursor.shape = Tea::CursorStyle::Bar
+      ta.styles.cursor.blink = false
+      ta.cursor.not_nil!.style.should eq(Tea::CursorStyle::Bar)
+    end
+
+    it "maps the configured color onto the cursor color" do
+      ta = new_textarea
+      ta.set_virtual_cursor(false)
+      ta.focus
+      ta.styles.cursor.color = "#00ff00"
+
+      ta.cursor.not_nil!.color.should eq(Colorful::Color.new(0.0, 1.0, 0.0))
+    end
+  end
+
   # Go: TestVerticalScrolling
   it "TestVerticalScrolling" do
     textarea = Bubbles::Textarea.new
