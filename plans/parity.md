@@ -70,10 +70,10 @@ selection/copy, and the remaining component deltas.
   walk 99 KB of katakana). The shard now segments a bounded chunk once and
   hands out every cluster the window can vouch for. With the patch in
   `lib/ansi`, `TestSizing` drops from tens of seconds to milliseconds and the
-  whole `bubbles` suite runs in ~2 s instead of ~30 s. The fix is on `ansi`
-  `main` (`4840b70`) and `shards update ansi` now resolves it; the commit is
-  recorded in the local `shard.lock` only (the lock is not committed for a
-  library shard).
+  whole `bubbles` suite runs in ~2 s instead of ~30 s. Verified with `ansi`
+  `4b19c7b`, which also drops the `textseg` shard for a vendored uax29
+  splitter: 99 KB of katakana now measures in 12-17 ms (was 793 ms), walks in
+  31-43 ms (was 4.8 s), and the shard's own suite is 543 examples in 0.4 s.
 
 **Next up (in order):**
 

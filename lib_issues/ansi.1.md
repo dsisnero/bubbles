@@ -2,7 +2,8 @@
 
 **Issue ID:** ansi.1
 **Priority:** High
-**Status:** FIXED in `ansi` `4840b70` (on `main`)
+**Status:** FIXED in `ansi` `main` (walk in `4840b70`, linear splitter in
+`4b19c7b`)
 **Component:** `lib/ansi/src/width.cr` (`Ansi.string_width`,
 `Ansi.each_grapheme_cluster`), plus the `cut`/`truncate`/`wrap` callers
 **Related to:** viewport/textarea/list rendering speed, and the new viewport
@@ -10,18 +11,35 @@ golden parity specs
 
 ## Status
 
-Fixed in `ansi` `4840b70`, merged to `main`.
-Every walker segments a bounded 128-byte chunk once (`ClusterWalk` /
-`next_cluster`) instead of copying and segmenting the rest of the buffer per
-cluster, and `truncate`/`wrap`/`cut` take the same walk. A 99 KB katakana
-string went from 793 ms to 65 ms in `string_width`, 4.8 s to 94 ms in
-`each_grapheme_cluster` and 1.6 s to 113 ms in `cut`/`truncate`. With the fix
-pinned (`shards update ansi`), `bubbles`' own suite drops from ~30 s to ~3 s
-and the viewport golden group (`TestSizing`) from tens of seconds to ~60 ms.
+Fixed on `ansi` `main`. Two changes, both landed:
 
-Remaining cost is `TextSegment.graphemes` itself, which builds a char->byte
-index per call (~2 µs per CJK code point); a linear segmenter would bring
-these to single-digit milliseconds.
+1. `ClusterWalk` / `next_cluster` (`4840b70`) — every walker reads the cluster
+   at its offset instead of copying the rest of the buffer, and
+   `truncate`/`wrap`/`cut` share the walk.
+2. The `textseg` shard was dropped (`4b19c7b`): `ansi` vendors the uax29
+   grapheme splitter itself (`src/grapheme.cr` + `src/gcb.cr`), so
+   `Grapheme.cluster_end` reads one code point at a time and the walk is
+   linear without chunking.
+
+Measured on a 99 KB katakana string (~33 000 clusters), original → now:
+
+| API | original | walk only | walk + splitter |
+| --- | --- | --- | --- |
+| `string_width` | 793 ms | 65 ms | 12-17 ms |
+| `each_grapheme_cluster` | 4.8 s | 94 ms | 31-43 ms |
+| `cut` / `truncate` | 1.6 s | 113 ms | 25-38 ms |
+| `wordwrap` | 827 ms | 85 ms | 24-31 ms |
+
+Scaling is linear (`string_width` on 1 000 / 4 000 / 8 000 / 16 000 katakana:
+0.6 / 2.3 / 4.7 / 9.4 ms).
+
+Verified against `ansi` `4b19c7b` + `ultraviolet` 1.1.9 as pinned in
+`bubbles`: the suite runs in ~1.8 s (was ~30 s) and the viewport golden group
+(`TestSizing`) in ~58 ms. `ansi`'s own suite is 543 examples / 0 failures.
+
+`textseg` is still resolved for `lipgloss` and `uniwidth`, which declare it
+in `shard.yml` but no longer reference `TextSegment`; dropping those
+declarations is the remaining cleanup.
 
 ## Problem Description
 
