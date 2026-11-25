@@ -1,207 +1,208 @@
+# baseline=github.com/charmbracelet/bubbles@0c1a491 (v2.2.2)
 # source_test_id	status	crystal_refs	notes
-cursor/cursor_test.go::test::TestBlinkCmdDataRace	missing	-	baseline
-filepicker/filepicker_test.go::test::TestDidSelectFileRequiresPath	missing	-	baseline
-filepicker/filepicker_test.go::test::TestKeysBeforeEntriesLoad	missing	-	baseline
-filepicker/filepicker_test.go::test::TestLoadedPickerDoesNotNavigatePastLastEntry	missing	-	baseline
-filepicker/filepicker_test.go::test::TestLoadedPickerSelectsFile	missing	-	baseline
-filepicker/filepicker_test.go::test::TestNavigateWithoutWindowSize	missing	-	baseline
-help/help_test.go::test::TestFullHelp	missing	-	baseline
-help/help_test.go::test::TestFullHelpStylesColumnPadding	missing	-	baseline
-help/help_test.go::test::TestFullHelpStylesColumnPaddingSkipsDisabledBindings	missing	-	baseline
-help/help_test.go::test::TestShortHelpFitsWidth	missing	-	baseline
-internal/memoization/memoization_test.go::test::TestCache	missing	-	baseline
-internal/runeutil/runeutil_test.go::test::TestSanitize	missing	-	baseline
-key/key_test.go::test::TestBinding_Enabled	missing	-	baseline
-list/list_test.go::test::TestCustomStatusBarItemName	missing	-	baseline
-list/list_test.go::test::TestDefaultKeyMapQuit	missing	-	baseline
-list/list_test.go::test::TestFilterMatchedIndexesAreRunePositions	missing	-	baseline
-list/list_test.go::test::TestRemoveItemWithFilter	missing	-	baseline
-list/list_test.go::test::TestSetFilterState	missing	-	baseline
-list/list_test.go::test::TestSetFilterText	missing	-	baseline
-list/list_test.go::test::TestStatusBarItemName	missing	-	baseline
-list/list_test.go::test::TestStatusBarWithoutItems	missing	-	baseline
-list/list_test.go::test::TestTitleViewWithoutStatusMessageDoesNotTruncate	missing	-	baseline
-paginator/paginator_test.go::test::TestItemsOnPage	missing	-	baseline
-paginator/paginator_test.go::test::TestNew	missing	-	baseline
-paginator/paginator_test.go::test::TestNextPage	missing	-	baseline
-paginator/paginator_test.go::test::TestOnFirstPage	missing	-	baseline
-paginator/paginator_test.go::test::TestOnLastPage	missing	-	baseline
-paginator/paginator_test.go::test::TestPrevPage	missing	-	baseline
-paginator/paginator_test.go::test::TestSetTotalPages	missing	-	baseline
-paginator/paginator_test.go::test::TestSetTotalPagesCalculatesPages	missing	-	baseline
-paginator/paginator_test.go::test::TestSetTotalPagesInvalidPageSizeIsNoOp	missing	-	baseline
-paginator/paginator_test.go::test::TestSetTotalPagesNonpositiveItemsPreserveState	missing	-	baseline
-progress/progress_test.go::test::TestBlend	missing	-	baseline
-progress/progress_test.go::test::TestNaNAnimationRecovery	missing	-	baseline
-progress/progress_test.go::test::TestPercentBounds	missing	-	baseline
-spinner/spinner_test.go::test::TestSpinnerNew	missing	-	baseline
-stopwatch/stopwatch_test.go::test::TestElapsedAdvancesWithTimeWhileRunning	missing	-	baseline
-stopwatch/stopwatch_test.go::test::TestNewDefaultInterval	missing	-	baseline
-stopwatch/stopwatch_test.go::test::TestPauseFreezesElapsed	missing	-	baseline
-stopwatch/stopwatch_test.go::test::TestResetClearsElapsed	missing	-	baseline
-stopwatch/stopwatch_test.go::test::TestTagDebounceRejectsForeignTags	missing	-	baseline
-stopwatch/stopwatch_test.go::test::TestViewAlignsToInterval	missing	-	baseline
-table/cursor_shrink_test.go::test::TestSetRows_CursorClampsOnShrink	missing	-	baseline
-table/cursor_shrink_test.go::test::TestSetRows_CursorClampsToZeroOnEmpty	missing	-	baseline
-table/table_test.go::test::TestCursorNavigation	missing	-	baseline
-table/table_test.go::test::TestModel_FromValues	missing	-	baseline
-table/table_test.go::test::TestModel_FromValues_MoreValuesThanColumns	missing	-	baseline
-table/table_test.go::test::TestModel_FromValues_WithTabSeparator	missing	-	baseline
-table/table_test.go::test::TestModel_RenderRow	missing	-	baseline
-table/table_test.go::test::TestModel_RenderRow_AnsiWidth	missing	-	baseline
-table/table_test.go::test::TestModel_RenderRow_MoreCellsThanColumns	missing	-	baseline
-table/table_test.go::test::TestModel_SetColumns	missing	-	baseline
-table/table_test.go::test::TestModel_SetRows	missing	-	baseline
-table/table_test.go::test::TestModel_SetRows_NoColumns	missing	-	baseline
-table/table_test.go::test::TestModel_View	missing	-	baseline
-table/table_test.go::test::TestModel_View_CenteredInABox	missing	-	baseline
-table/table_test.go::test::TestMoveDownAfterUpsKeepsViewport	missing	-	baseline
-table/table_test.go::test::TestMoveUpFromBottomKeepsViewport	missing	-	baseline
-table/table_test.go::test::TestNew	missing	-	baseline
-table/table_test.go::test::TestNew_RowsWithoutColumns	missing	-	baseline
-table/table_test.go::test::TestRenderRowConfiguredColumns	missing	-	baseline
-table/table_test.go::test::TestRenderRowDoesNotDiscardExtraData	missing	-	baseline
-table/table_test.go::test::TestSetCursor_TabJumpVisible	missing	-	baseline
-table/table_test.go::test::TestSetCursor_ViewportVisibility	missing	-	baseline
-table/table_test.go::test::TestTableAlignment	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestBackspaceRemovesEmojiSequenceWhole	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestBackspaceRemovesMarkWithoutConsonant	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestClickMapsToGraphemeStart	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestDeleteWordLeftKeepsSpaceGrapheme	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestIndicConjunctIsOneGrapheme	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestSetCursorColumnSnapsToGraphemeStart	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestTransposeSwapsGraphemes	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestTypingComposesBeforeExistingText	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestVerticalCursorSnapsToGraphemeStart	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestVerticalCursorUsesGraphemeWidth	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestWordOperationsAdvanceOverGraphemes	missing	-	baseline
-textarea/grapheme_cursor_test.go::test::TestWrapKeepsGraphemesWhole	missing	-	baseline
-textarea/grapheme_test.go::test::TestGraphemeNavigationKeepsASCIIStepsAndSkipsEmojiCluster	missing	-	baseline
-textarea/grapheme_test.go::test::TestThaiGraphemeNavigationAndDeletion	missing	-	baseline
-textarea/selection_test.go::test::TestClearSelectionAPI	missing	-	baseline
-textarea/selection_test.go::test::TestClickWithoutDragMakesNoSelection	missing	-	baseline
-textarea/selection_test.go::test::TestExtendSelectionRequiresBegin	missing	-	baseline
-textarea/selection_test.go::test::TestKeyPressClearsSelection	missing	-	baseline
-textarea/selection_test.go::test::TestPositionAt	missing	-	baseline
-textarea/selection_test.go::test::TestPositionAtAccountsForGutter	missing	-	baseline
-textarea/selection_test.go::test::TestSelectAllAPI	missing	-	baseline
-textarea/selection_test.go::test::TestSelectedTextAcrossLines	missing	-	baseline
-textarea/selection_test.go::test::TestSelectedTextBackwardDrag	missing	-	baseline
-textarea/selection_test.go::test::TestSelectedTextSingleLine	missing	-	baseline
-textarea/selection_test.go::test::TestSelectionEmptyBuffer	missing	-	baseline
-textarea/selection_test.go::test::TestSelectionRange	missing	-	baseline
-textarea/selection_test.go::test::TestSelectionRendersWithSelectionStyle	missing	-	baseline
-textarea/selection_test.go::test::TestSelectionSurvivesSoftWrap	missing	-	baseline
-textarea/textarea_test.go::test::TestAutoResizeKeepsFirstSoftWrappedRowVisible	missing	-	baseline
-textarea/textarea_test.go::test::TestBackspaceDeletesSelection	missing	-	baseline
-textarea/textarea_test.go::test::TestCanHandleEmoji	missing	-	baseline
-textarea/textarea_test.go::test::TestCharLimitWideRunes	missing	-	baseline
-textarea/textarea_test.go::test::TestClearSelection	missing	-	baseline
-textarea/textarea_test.go::test::TestCopyErrMsgUnwrap	missing	-	baseline
-textarea/textarea_test.go::test::TestDeleteForwardDeletesSelection	missing	-	baseline
-textarea/textarea_test.go::test::TestDeleteSelectionMultiLine	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_CursorPositionAfterGrow	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_CursorPositionAfterPaste	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_CursorPositionAfterShrink	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_DefaultUnchanged	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_GrowsOnNewline	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_GrowsOnPaste	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_GrowsOnSoftWrap	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_RecalculatesOnSetValue	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_RecalculatesOnSetWidth	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_RespectsMaxHeight	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_RespectsMinHeight	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_ShrinksOnLineDeletion	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_ShrinksWhenScrolledAndLinesDeleted	missing	-	baseline
-textarea/textarea_test.go::test::TestDynamicHeight_ShrinksWhenScrolledNoMaxContent	missing	-	baseline
-textarea/textarea_test.go::test::TestInsertString	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_BackwardCompat	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_BlocksAtLimit	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_CursorVisibleWhileScrolling	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_Insertion	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_PasteCapped	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_ScrollsBeyondMaxHeight	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_SingleRuneAtLimit	missing	-	baseline
-textarea/textarea_test.go::test::TestMaxContentHeight_WithoutDynamicHeight	missing	-	baseline
-textarea/textarea_test.go::test::TestNewlineReplacesSelection	missing	-	baseline
-textarea/textarea_test.go::test::TestPasteErrMsgUnwrap	missing	-	baseline
-textarea/textarea_test.go::test::TestPasteReplacesSelection	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectAll	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionCharacterBackward	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionCharacterForward	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionClearedOnMovement	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionClearedOnType	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionMultiLine	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionRangeOrdering	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionRendering	missing	-	baseline
-textarea/textarea_test.go::test::TestSelectionWordForward	missing	-	baseline
-textarea/textarea_test.go::test::TestSetValue	missing	-	baseline
-textarea/textarea_test.go::test::TestSetValueViewportReposition	missing	-	baseline
-textarea/textarea_test.go::test::TestSetWidthDoesNotExpandToMaximum	missing	-	baseline
-textarea/textarea_test.go::test::TestSetWidthHonorsUsableMaximum	missing	-	baseline
-textarea/textarea_test.go::test::TestSetWidth_MaxWidthBelowReservedWidth	missing	-	baseline
-textarea/textarea_test.go::test::TestShiftBackspaceDeletesCharacterBackward	missing	-	baseline
-textarea/textarea_test.go::test::TestTypingLastWordFillsWidthDoesNotReflow	missing	-	baseline
-textarea/textarea_test.go::test::TestTypingReplacesSelection	missing	-	baseline
-textarea/textarea_test.go::test::TestValueSoftWrap	missing	-	baseline
-textarea/textarea_test.go::test::TestVerticalNavigationKeepsCursorHorizontalPosition	missing	-	baseline
-textarea/textarea_test.go::test::TestVerticalNavigationShouldRememberPositionWhileTraversing	missing	-	baseline
-textarea/textarea_test.go::test::TestVerticalNavigationThroughSoftWraps	missing	-	baseline
-textarea/textarea_test.go::test::TestVerticalScrolling	missing	-	baseline
-textarea/textarea_test.go::test::TestView	missing	-	baseline
-textarea/textarea_test.go::test::TestWord	missing	-	baseline
-textarea/textarea_test.go::test::TestWordLeftStopsAtStart	missing	-	baseline
-textarea/textarea_test.go::test::TestWordWrapOverflowing	missing	-	baseline
-textarea/textarea_test.go::test::TestWrapLastWordFillsWidth	missing	-	baseline
-textinput/textinput_test.go::test::TestAcceptSuggestionAfterSetValue	missing	-	baseline
-textinput/textinput_test.go::test::TestChinesePlaceholder	missing	-	baseline
-textinput/textinput_test.go::test::TestDeleteWordForwardAtWordEnd	missing	-	baseline
-textinput/textinput_test.go::test::TestPasteErrMsgUnwrap	missing	-	baseline
-textinput/textinput_test.go::test::TestPlaceholderFullRenderWithoutWidth	missing	-	baseline
-textinput/textinput_test.go::test::TestPlaceholderTruncate	missing	-	baseline
-textinput/textinput_test.go::test::TestSetValueDoesNotCompleteUnmatchedInput	missing	-	baseline
-textinput/textinput_test.go::test::TestSetValueRefreshesSuggestions	missing	-	baseline
-textinput/textinput_test.go::test::TestShiftBackspaceDeletesCharacterBackward	missing	-	baseline
-textinput/textinput_test.go::test::TestTypedPrefixStillAcceptsSuggestion	missing	-	baseline
-textinput/textinput_test.go::test::Test_CurrentSuggestion	missing	-	baseline
-textinput/textinput_test.go::test::Test_CurrentSuggestionAfterPrevious	missing	-	baseline
-textinput/textinput_test.go::test::Test_CursorPositionWithScrolledValue	missing	-	baseline
-textinput/textinput_test.go::test::Test_CursorPositionWithWideCharacters	missing	-	baseline
-textinput/textinput_test.go::test::Test_SlicingOutsideCap	missing	-	baseline
-textinput/textinput_test.go::test::Test_ViewRespectsWidthWithSuggestions	missing	-	baseline
-timer/timer_test.go::test::TestDoubleStartDoesNotSpeedUpTimer	missing	-	baseline
-timer/timer_test.go::test::TestDoubleStopDoesNotCauseIssues	missing	-	baseline
-timer/timer_test.go::test::TestDuplicateTickStreamDoesNotPermanentlyDoubleSpeed	missing	-	baseline
-timer/timer_test.go::test::TestIDReturnsCorrectID	missing	-	baseline
-timer/timer_test.go::test::TestInitStartsTimer	missing	-	baseline
-timer/timer_test.go::test::TestRunningReturnsFalseWhenTimedOut	missing	-	baseline
-timer/timer_test.go::test::TestStartReturnsNilWhenTimedOut	missing	-	baseline
-timer/timer_test.go::test::TestStartStopMsgFromDifferentTimerIsIgnored	missing	-	baseline
-timer/timer_test.go::test::TestTagPreventsStaleTicks	missing	-	baseline
-timer/timer_test.go::test::TestTickMsgFromDifferentTimerIsIgnored	missing	-	baseline
-timer/timer_test.go::test::TestTickMsgHandling	missing	-	baseline
-timer/timer_test.go::test::TestTimeoutMsgSentOnLastTick	missing	-	baseline
-timer/timer_test.go::test::TestToggleBehavior	missing	-	baseline
-timer/timer_test.go::test::TestUpdateHandlesStartStopMsg	missing	-	baseline
-timer/timer_test.go::test::TestViewReturnsTimeoutString	missing	-	baseline
-tree/node_value_test.go::test::TestNodeSetValue	missing	-	baseline
-tree/node_value_test.go::test::TestTreeSetChildValue	missing	-	baseline
-tree/tree_test.go::test::TestSetNodesNil	missing	-	baseline
-tree/tree_test.go::test::TestSetNodesPreservesSuppliedNode	missing	-	baseline
-tree/tree_test.go::test::TestSetNodesRendersReplacement	missing	-	baseline
-tree/tree_test.go::test::TestTree	missing	-	baseline
-tree/tree_test.go::test::TestTreeAdditionalHelp	missing	-	baseline
-tree/tree_test.go::test::TestTreeMultiLineNodes	missing	-	baseline
-viewport/viewport_test.go::test::TestMatchesToHighlights	missing	-	baseline
-viewport/viewport_test.go::test::TestMatchesToHighlights_ANSI	missing	-	baseline
-viewport/viewport_test.go::test::TestMoveLeft	missing	-	baseline
-viewport/viewport_test.go::test::TestMoveRight	missing	-	baseline
-viewport/viewport_test.go::test::TestNew	missing	-	baseline
-viewport/viewport_test.go::test::TestPageScrollWithFrame	missing	-	baseline
-viewport/viewport_test.go::test::TestResetIndent	missing	-	baseline
-viewport/viewport_test.go::test::TestRightOverscroll	missing	-	baseline
-viewport/viewport_test.go::test::TestScrollPercentWithFrame	missing	-	baseline
-viewport/viewport_test.go::test::TestSetHorizontalStep	missing	-	baseline
-viewport/viewport_test.go::test::TestSetInitialValues	missing	-	baseline
-viewport/viewport_test.go::test::TestSizing	missing	-	baseline
-viewport/viewport_test.go::test::TestVisibleLines	missing	-	baseline
+cursor/cursor_test.go::test::TestBlinkCmdDataRace	ported	spec/cursor_spec.cr	all specs green
+filepicker/filepicker_test.go::test::TestDidSelectFileRequiresPath	ported	spec/filepicker_spec.cr	v2.2.2 filepicker delta
+filepicker/filepicker_test.go::test::TestKeysBeforeEntriesLoad	ported	spec/filepicker_spec.cr	v2.2.2 filepicker delta
+filepicker/filepicker_test.go::test::TestLoadedPickerDoesNotNavigatePastLastEntry	ported	spec/filepicker_spec.cr	v2.2.2 filepicker delta
+filepicker/filepicker_test.go::test::TestLoadedPickerSelectsFile	ported	spec/filepicker_spec.cr	v2.2.2 filepicker delta
+filepicker/filepicker_test.go::test::TestNavigateWithoutWindowSize	ported	spec/filepicker_spec.cr	v2.2.2 filepicker delta
+help/help_test.go::test::TestFullHelp	ported	spec/help_spec.cr	all specs green
+help/help_test.go::test::TestFullHelpStylesColumnPadding	ported	spec/help_spec.cr	v2.2.2 help delta
+help/help_test.go::test::TestFullHelpStylesColumnPaddingSkipsDisabledBindings	ported	spec/help_spec.cr	v2.2.2 help delta
+help/help_test.go::test::TestShortHelpFitsWidth	ported	spec/help_spec.cr	v2.2.2 help delta
+internal/memoization/memoization_test.go::test::TestCache	ported	spec/internal/memoization_spec.cr	all specs green
+internal/runeutil/runeutil_test.go::test::TestSanitize	ported	spec/internal/runeutil_spec.cr	all specs green
+key/key_test.go::test::TestBinding_Enabled	ported	spec/key_spec.cr	all specs green
+list/list_test.go::test::TestCustomStatusBarItemName	ported	spec/list_spec.cr	all specs green
+list/list_test.go::test::TestDefaultKeyMapQuit	ported	spec/list_spec.cr	v2.2.2 list delta
+list/list_test.go::test::TestFilterMatchedIndexesAreRunePositions	ported	spec/list_spec.cr	v2.2.2 list delta
+list/list_test.go::test::TestRemoveItemWithFilter	ported	spec/list_spec.cr	v2.2.2 list delta
+list/list_test.go::test::TestSetFilterState	ported	spec/list_spec.cr	all specs green
+list/list_test.go::test::TestSetFilterText	ported	spec/list_spec.cr	all specs green
+list/list_test.go::test::TestStatusBarItemName	ported	spec/list_spec.cr	all specs green
+list/list_test.go::test::TestStatusBarWithoutItems	ported	spec/list_spec.cr	all specs green
+list/list_test.go::test::TestTitleViewWithoutStatusMessageDoesNotTruncate	ported	spec/list_spec.cr	v2.2.2 list delta
+paginator/paginator_test.go::test::TestItemsOnPage	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestNew	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestNextPage	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestOnFirstPage	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestOnLastPage	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestPrevPage	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestSetTotalPages	ported	spec/paginator_spec.cr	all specs green
+paginator/paginator_test.go::test::TestSetTotalPagesCalculatesPages	ported	spec/paginator_spec.cr	v2.2.2 paginator delta
+paginator/paginator_test.go::test::TestSetTotalPagesInvalidPageSizeIsNoOp	ported	spec/paginator_spec.cr	v2.2.2 paginator delta
+paginator/paginator_test.go::test::TestSetTotalPagesNonpositiveItemsPreserveState	ported	spec/paginator_spec.cr	v2.2.2 paginator delta
+progress/progress_test.go::test::TestBlend	ported	spec/progress_spec.cr	all specs green
+progress/progress_test.go::test::TestNaNAnimationRecovery	ported	spec/progress_spec.cr	v2.2.2 progress delta
+progress/progress_test.go::test::TestPercentBounds	ported	spec/progress_spec.cr	v2.2.2 progress delta
+spinner/spinner_test.go::test::TestSpinnerNew	ported	spec/spinner_spec.cr	All test cases ported
+stopwatch/stopwatch_test.go::test::TestElapsedAdvancesWithTimeWhileRunning	ported	spec/stopwatch_spec.cr	v2.2.2 stopwatch delta
+stopwatch/stopwatch_test.go::test::TestNewDefaultInterval	ported	spec/stopwatch_spec.cr	v2.2.2 stopwatch delta
+stopwatch/stopwatch_test.go::test::TestPauseFreezesElapsed	ported	spec/stopwatch_spec.cr	v2.2.2 stopwatch delta
+stopwatch/stopwatch_test.go::test::TestResetClearsElapsed	ported	spec/stopwatch_spec.cr	v2.2.2 stopwatch delta
+stopwatch/stopwatch_test.go::test::TestTagDebounceRejectsForeignTags	ported	spec/stopwatch_spec.cr	v2.2.2 stopwatch delta
+stopwatch/stopwatch_test.go::test::TestViewAlignsToInterval	ported	spec/stopwatch_spec.cr	v2.2.2 stopwatch delta
+table/cursor_shrink_test.go::test::TestSetRows_CursorClampsOnShrink	ported	spec/table_spec.cr	v2.2.2 table delta
+table/cursor_shrink_test.go::test::TestSetRows_CursorClampsToZeroOnEmpty	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestCursorNavigation	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_FromValues	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_FromValues_MoreValuesThanColumns	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestModel_FromValues_WithTabSeparator	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_RenderRow	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_RenderRow_AnsiWidth	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_RenderRow_MoreCellsThanColumns	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestModel_SetColumns	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_SetRows	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_SetRows_NoColumns	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestModel_View	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestModel_View_CenteredInABox	skipped	spec/table_spec.cr	pending: skipped in Go upstream
+table/table_test.go::test::TestMoveDownAfterUpsKeepsViewport	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestMoveUpFromBottomKeepsViewport	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestNew	ported	spec/table_spec.cr	all specs green
+table/table_test.go::test::TestNew_RowsWithoutColumns	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestRenderRowConfiguredColumns	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestRenderRowDoesNotDiscardExtraData	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestSetCursor_TabJumpVisible	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestSetCursor_ViewportVisibility	ported	spec/table_spec.cr	v2.2.2 table delta
+table/table_test.go::test::TestTableAlignment	ported	spec/table_spec.cr	all specs green
+textarea/grapheme_cursor_test.go::test::TestBackspaceRemovesEmojiSequenceWhole	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestBackspaceRemovesMarkWithoutConsonant	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestClickMapsToGraphemeStart	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestDeleteWordLeftKeepsSpaceGrapheme	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestIndicConjunctIsOneGrapheme	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestSetCursorColumnSnapsToGraphemeStart	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestTransposeSwapsGraphemes	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestTypingComposesBeforeExistingText	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestVerticalCursorSnapsToGraphemeStart	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestVerticalCursorUsesGraphemeWidth	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestWordOperationsAdvanceOverGraphemes	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_cursor_test.go::test::TestWrapKeepsGraphemesWhole	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_test.go::test::TestGraphemeNavigationKeepsASCIIStepsAndSkipsEmojiCluster	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/grapheme_test.go::test::TestThaiGraphemeNavigationAndDeletion	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestClearSelectionAPI	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestClickWithoutDragMakesNoSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestExtendSelectionRequiresBegin	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestKeyPressClearsSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestPositionAt	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestPositionAtAccountsForGutter	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectAllAPI	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectedTextAcrossLines	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectedTextBackwardDrag	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectedTextSingleLine	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectionEmptyBuffer	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectionRange	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectionRendersWithSelectionStyle	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection_test.go::test::TestSelectionSurvivesSoftWrap	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestAutoResizeKeepsFirstSoftWrappedRowVisible	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestBackspaceDeletesSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestCanHandleEmoji	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestCharLimitWideRunes	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestClearSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestCopyErrMsgUnwrap	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestDeleteForwardDeletesSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestDeleteSelectionMultiLine	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestDynamicHeight_CursorPositionAfterGrow	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_CursorPositionAfterPaste	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_CursorPositionAfterShrink	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_DefaultUnchanged	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_GrowsOnNewline	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_GrowsOnPaste	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_GrowsOnSoftWrap	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_RecalculatesOnSetValue	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_RecalculatesOnSetWidth	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_RespectsMaxHeight	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_RespectsMinHeight	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_ShrinksOnLineDeletion	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_ShrinksWhenScrolledAndLinesDeleted	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestDynamicHeight_ShrinksWhenScrolledNoMaxContent	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestInsertString	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestMaxContentHeight_BackwardCompat	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestMaxContentHeight_BlocksAtLimit	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestMaxContentHeight_CursorVisibleWhileScrolling	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestMaxContentHeight_Insertion	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestMaxContentHeight_PasteCapped	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestMaxContentHeight_ScrollsBeyondMaxHeight	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestMaxContentHeight_SingleRuneAtLimit	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestMaxContentHeight_WithoutDynamicHeight	ported	spec/textarea_spec.cr	v2.1.0
+textarea/textarea_test.go::test::TestNewlineReplacesSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestPasteErrMsgUnwrap	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestPasteReplacesSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectAll	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionCharacterBackward	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionCharacterForward	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionClearedOnMovement	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionClearedOnType	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionMultiLine	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionRangeOrdering	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionRendering	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSelectionWordForward	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSetValue	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestSetValueViewportReposition	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSetWidthDoesNotExpandToMaximum	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSetWidthHonorsUsableMaximum	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestSetWidth_MaxWidthBelowReservedWidth	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestShiftBackspaceDeletesCharacterBackward	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestTypingLastWordFillsWidthDoesNotReflow	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestTypingReplacesSelection	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestValueSoftWrap	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestVerticalNavigationKeepsCursorHorizontalPosition	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestVerticalNavigationShouldRememberPositionWhileTraversing	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestVerticalNavigationThroughSoftWraps	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestVerticalScrolling	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestView	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestWord	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestWordLeftStopsAtStart	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea_test.go::test::TestWordWrapOverflowing	ported	spec/textarea_spec.cr	all specs green
+textarea/textarea_test.go::test::TestWrapLastWordFillsWidth	ported	spec/textarea_v222_spec.cr	textarea selection/copy/graphemes (v2.2.2)
+textinput/textinput_test.go::test::TestAcceptSuggestionAfterSetValue	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestChinesePlaceholder	skipped	spec/textinput_spec.cr	pending: flaky in Go upstream
+textinput/textinput_test.go::test::TestDeleteWordForwardAtWordEnd	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestPasteErrMsgUnwrap	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestPlaceholderFullRenderWithoutWidth	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestPlaceholderTruncate	skipped	spec/textinput_spec.cr	pending: flaky in Go upstream
+textinput/textinput_test.go::test::TestSetValueDoesNotCompleteUnmatchedInput	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestSetValueRefreshesSuggestions	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestShiftBackspaceDeletesCharacterBackward	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::TestTypedPrefixStillAcceptsSuggestion	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::Test_CurrentSuggestion	ported	spec/textinput_spec.cr	all specs green
+textinput/textinput_test.go::test::Test_CurrentSuggestionAfterPrevious	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::Test_CursorPositionWithScrolledValue	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::Test_CursorPositionWithWideCharacters	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+textinput/textinput_test.go::test::Test_SlicingOutsideCap	ported	spec/textinput_spec.cr	all specs green
+textinput/textinput_test.go::test::Test_ViewRespectsWidthWithSuggestions	ported	spec/textinput_spec.cr	v2.2.2 textinput delta
+timer/timer_test.go::test::TestDoubleStartDoesNotSpeedUpTimer	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestDoubleStopDoesNotCauseIssues	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestDuplicateTickStreamDoesNotPermanentlyDoubleSpeed	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestIDReturnsCorrectID	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestInitStartsTimer	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestRunningReturnsFalseWhenTimedOut	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestStartReturnsNilWhenTimedOut	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestStartStopMsgFromDifferentTimerIsIgnored	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestTagPreventsStaleTicks	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestTickMsgFromDifferentTimerIsIgnored	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestTickMsgHandling	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestTimeoutMsgSentOnLastTick	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestToggleBehavior	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestUpdateHandlesStartStopMsg	ported	spec/timer_spec.cr	v2.2.2 timer delta
+timer/timer_test.go::test::TestViewReturnsTimeoutString	ported	spec/timer_spec.cr	v2.2.2 timer delta
+tree/node_value_test.go::test::TestNodeSetValue	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/node_value_test.go::test::TestTreeSetChildValue	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/tree_test.go::test::TestSetNodesNil	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/tree_test.go::test::TestSetNodesPreservesSuppliedNode	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/tree_test.go::test::TestSetNodesRendersReplacement	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/tree_test.go::test::TestTree	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/tree_test.go::test::TestTreeAdditionalHelp	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+tree/tree_test.go::test::TestTreeMultiLineNodes	ported	spec/tree_spec.cr	tree bubble golden tests (v2.2.2)
+viewport/viewport_test.go::test::TestMatchesToHighlights	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestMatchesToHighlights_ANSI	ported	spec/viewport_spec.cr	v2.2.2 viewport delta
+viewport/viewport_test.go::test::TestMoveLeft	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestMoveRight	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestNew	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestPageScrollWithFrame	ported	spec/viewport_spec.cr	v2.2.2 viewport delta
+viewport/viewport_test.go::test::TestResetIndent	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestRightOverscroll	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestScrollPercentWithFrame	ported	spec/viewport_spec.cr	v2.2.2 viewport delta
+viewport/viewport_test.go::test::TestSetHorizontalStep	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestSetInitialValues	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestSizing	ported	spec/viewport_spec.cr	all specs green
+viewport/viewport_test.go::test::TestVisibleLines	ported	spec/viewport_spec.cr	all specs green

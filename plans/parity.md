@@ -3,7 +3,7 @@
 - Upstream: [charmbracelet/bubbles](https://github.com/charmbracelet/bubbles) at
   `v2.2.2`
 - Pinned: `vendor/bubbles/` at `0c1a491` (v2.2.2)
-- Status: `355 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
+- Status: `358 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
 
 **Vendor delta:** `v2.1.1 -> v2.2.2` is planned in
 [vendor-v2.2.2.md](vendor-v2.2.2.md) — the new `tree` bubble, textarea
@@ -29,6 +29,16 @@ selection/copy, and the remaining component deltas.
   `colorprofile` (golden fixtures never generated), and the four documented
   renderer/stream ones (`focus_blur`, `paginator`, `set_terminal_color`,
   `space`, `textarea`). See `bubbletea.cr/plans/parity.md`.
+- **Parity ledgers now describe the finished port.** The three manifests under
+  `plans/inventory/` were still generator output — every row `missing`, no
+  `crystal_refs`, no baseline header — so they claimed nothing had been ported
+  even though the suite was green. Source rows are now `mapped` with the file
+  that holds each symbol (532), test rows `ported` with the spec that ports each
+  upstream test (203) or `skipped` where Go skips it (3), the port inventory
+  agrees (735 `ported` / 3 `skipped`, 738 rows = 532 source + 206 tests), and
+  each file carries a `# baseline=` header. The three `scripts/check_go_*`
+  gates now default to `vendor/bubbles` instead of an empty source path, so they
+  pass from a clean checkout without setting `GO_PORT_SOURCE_DIR`.
 - **Known flake (resolved):** `examples/send_msg` used to fail when the full
   example suite was under load because its capture used short sleeps; the
   consumer made that capture deterministic (`bubbletea-examples` `f077d6a`).
@@ -93,28 +103,34 @@ selection/copy, and the remaining component deltas.
 
 **Next up (in order):**
 
-1. **Close the remaining example parity work** in `bubbletea.cr`: port the five
-   approximation examples (`clickable`, `doom_fire`, `list_fancy`,
-   `split_editors`, `tui_daemon_combo`) and the documented pending specs. Start
-   with the shared Go `math/rand` v1 helper needed by `doom_fire`,
-   `list_fancy`, and `list_fancy H->a`; follow the ordered list in
-   `bubbletea.cr/plans/parity.md`.
-2. **Stabilize `send_msg`** so the full example suite is deterministic under
-   load (see above).
+1. **Port upstream `bubbletea` v2.1.2** in `bubbletea.cr` (renderer park/idle,
+   redraw decisions, Unicode-on-resume, then the lifecycle/exec/logging set) and
+   re-regenerate the example goldens afterwards. The five approximation
+   examples (`clickable`, `doom_fire`, `list_fancy`, `list_fancy H->a`,
+   `split_editors`, `tui_daemon_combo`) and Go's `math/rand` stream landed
+   before this and are no longer open work.
+2. **Settle the `bubbletea-examples` pendings** that the renderer work does not
+   explain: `canvas` (needs the `teatest` dev shard), `chat` and
+   `colorprofile` (goldens never generated). `focus_blur`, `paginator`,
+   `set_terminal_color`, `space` and `textarea` wait on step 1.
 3. **Track the next upstream tag.** On v2.2.3+ bump `vendor/bubbles`, create a
-   new `plans/vendor-<version>.md`, and refresh the manifests and ledger with
-   the parity skill. Keep the release tag aligned with upstream.
+   new `plans/vendor-<version>.md`, regenerate the three ledgers (the
+   `# baseline=` header moves with the pin) and re-map the new rows. Keep the
+   release tag aligned with upstream. Upstream is still v2.2.2, so there is
+   nothing to do until then.
 4. **Keep example assets current.** After example changes run `make gifs` in
    `bubbletea-examples`, copy `gifs/*.gif` to `docs/assets/`, and update
    `docs/assets/README.md` if the tape mapping changes.
 
 - **Upstream:** `charmbracelet/bubbles` v2.2.2 at `0c1a491` (`vendor/bubbles`).
-- **Last commit:** `89b41c8` (release assets); tag `v2.2.2`.
-- **Gates:** `crystal spec` 355 / 0 failures / 4 pending (~2 s, ~30 s on the
+- **Last commit:** `bc61c02` (textarea layout cost), followed by the parity
+  ledger refresh; tag `v2.2.2`.
+- **Gates:** `crystal spec` 358 / 0 failures / 4 pending (~2 s, ~30 s on the
   pinned `ansi`); `ameba` 0 findings;
-  `crystal tool format --check` clean; source parity 532; test parity 206;
-  port inventory 532 source / 804 total rows; `shards install` and `check`
-  clean.
+  `crystal tool format --check` clean; source parity 532 `mapped`; test parity
+  203 `ported` / 3 `skipped`; port inventory 735 `ported` / 3 `skipped`
+  (738 rows: 532 source + 206 tests); the three `scripts/check_go_*` gates pass
+  against `vendor/bubbles`; `shards install` and `check` clean.
 
 ## Feature Roadmap
 

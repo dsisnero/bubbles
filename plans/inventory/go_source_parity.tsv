@@ -1,534 +1,535 @@
+# baseline=github.com/charmbracelet/bubbles@0c1a491 (v2.2.2)
 # source_api_id	status	crystal_refs	notes
 # kinds=class,const,func,function,interface,method,struct,type
-cursor/cursor.go::const::CursorBlink	missing	-	baseline
-cursor/cursor.go::const::CursorHide	missing	-	baseline
-cursor/cursor.go::const::CursorStatic	missing	-	baseline
-cursor/cursor.go::func::Blink	missing	-	baseline
-cursor/cursor.go::func::New	missing	-	baseline
-cursor/cursor.go::method::Mode.String	missing	-	baseline
-cursor/cursor.go::method::Model.Blink	missing	-	baseline
-cursor/cursor.go::method::Model.Blur	missing	-	baseline
-cursor/cursor.go::method::Model.Focus	missing	-	baseline
-cursor/cursor.go::method::Model.Mode	missing	-	baseline
-cursor/cursor.go::method::Model.SetChar	missing	-	baseline
-cursor/cursor.go::method::Model.SetMode	missing	-	baseline
-cursor/cursor.go::method::Model.Update	missing	-	baseline
-cursor/cursor.go::method::Model.View	missing	-	baseline
-cursor/cursor.go::struct::BlinkMsg	missing	-	baseline
-cursor/cursor.go::struct::Model	missing	-	baseline
-cursor/cursor.go::type::Mode	missing	-	baseline
-filepicker/filepicker.go::func::DefaultKeyMap	missing	-	baseline
-filepicker/filepicker.go::func::DefaultStyles	missing	-	baseline
-filepicker/filepicker.go::func::New	missing	-	baseline
-filepicker/filepicker.go::method::Model.DidSelectDisabledFile	missing	-	baseline
-filepicker/filepicker.go::method::Model.DidSelectFile	missing	-	baseline
-filepicker/filepicker.go::method::Model.Height	missing	-	baseline
-filepicker/filepicker.go::method::Model.HighlightedPath	missing	-	baseline
-filepicker/filepicker.go::method::Model.Init	missing	-	baseline
-filepicker/filepicker.go::method::Model.SetHeight	missing	-	baseline
-filepicker/filepicker.go::method::Model.Update	missing	-	baseline
-filepicker/filepicker.go::method::Model.View	missing	-	baseline
-filepicker/filepicker.go::struct::KeyMap	missing	-	baseline
-filepicker/filepicker.go::struct::Model	missing	-	baseline
-filepicker/filepicker.go::struct::Styles	missing	-	baseline
-filepicker/hidden_unix.go::func::IsHidden	missing	-	baseline
-filepicker/hidden_windows.go::func::IsHidden	missing	-	baseline
-help/help.go::func::DefaultDarkStyles	missing	-	baseline
-help/help.go::func::DefaultLightStyles	missing	-	baseline
-help/help.go::func::DefaultStyles	missing	-	baseline
-help/help.go::func::New	missing	-	baseline
-help/help.go::method::Model.FullHelpView	missing	-	baseline
-help/help.go::method::Model.SetWidth	missing	-	baseline
-help/help.go::method::Model.ShortHelpView	missing	-	baseline
-help/help.go::method::Model.Update	missing	-	baseline
-help/help.go::method::Model.View	missing	-	baseline
-help/help.go::method::Model.Width	missing	-	baseline
-help/help.go::struct::Model	missing	-	baseline
-help/help.go::struct::Styles	missing	-	baseline
-help/help.go::type::KeyMap	missing	-	baseline
-internal/memoization/memoization.go::method::HInt.Hash	missing	-	baseline
-internal/memoization/memoization.go::method::HString.Hash	missing	-	baseline
-internal/memoization/memoization.go::method::T].Capacity	missing	-	baseline
-internal/memoization/memoization.go::method::T].Get	missing	-	baseline
-internal/memoization/memoization.go::method::T].Set	missing	-	baseline
-internal/memoization/memoization.go::method::T].Size	missing	-	baseline
-internal/memoization/memoization.go::struct::MemoCache	missing	-	baseline
-internal/memoization/memoization.go::type::HInt	missing	-	baseline
-internal/memoization/memoization.go::type::HString	missing	-	baseline
-internal/memoization/memoization.go::type::Hasher	missing	-	baseline
-internal/runeutil/runeutil.go::func::NewSanitizer	missing	-	baseline
-internal/runeutil/runeutil.go::func::ReplaceNewlines	missing	-	baseline
-internal/runeutil/runeutil.go::func::ReplaceTabs	missing	-	baseline
-internal/runeutil/runeutil.go::method::sanitizer.Sanitize	missing	-	baseline
-internal/runeutil/runeutil.go::type::Option	missing	-	baseline
-internal/runeutil/runeutil.go::type::Sanitizer	missing	-	baseline
-key/key.go::func::NewBinding	missing	-	baseline
-key/key.go::func::WithDisabled	missing	-	baseline
-key/key.go::func::WithHelp	missing	-	baseline
-key/key.go::func::WithKeys	missing	-	baseline
-key/key.go::method::Binding.Enabled	missing	-	baseline
-key/key.go::method::Binding.Help	missing	-	baseline
-key/key.go::method::Binding.Keys	missing	-	baseline
-key/key.go::method::Binding.SetEnabled	missing	-	baseline
-key/key.go::method::Binding.SetHelp	missing	-	baseline
-key/key.go::method::Binding.SetKeys	missing	-	baseline
-key/key.go::method::Binding.Unbind	missing	-	baseline
-key/key.go::struct::Binding	missing	-	baseline
-key/key.go::struct::Help	missing	-	baseline
-key/key.go::type::BindingOpt	missing	-	baseline
-list/defaultitem.go::func::NewDefaultDelegate	missing	-	baseline
-list/defaultitem.go::func::NewDefaultItemStyles	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.FullHelp	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.Height	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.Render	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.SetHeight	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.SetSpacing	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.ShortHelp	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.Spacing	missing	-	baseline
-list/defaultitem.go::method::DefaultDelegate.Update	missing	-	baseline
-list/defaultitem.go::struct::DefaultDelegate	missing	-	baseline
-list/defaultitem.go::struct::DefaultItemStyles	missing	-	baseline
-list/defaultitem.go::type::DefaultItem	missing	-	baseline
-list/keys.go::func::DefaultKeyMap	missing	-	baseline
-list/keys.go::struct::KeyMap	missing	-	baseline
-list/list.go::const::FilterApplied	missing	-	baseline
-list/list.go::const::Filtering	missing	-	baseline
-list/list.go::const::Unfiltered	missing	-	baseline
-list/list.go::func::DefaultFilter	missing	-	baseline
-list/list.go::func::New	missing	-	baseline
-list/list.go::func::UnsortedFilter	missing	-	baseline
-list/list.go::method::FilterState.String	missing	-	baseline
-list/list.go::method::Model.Cursor	missing	-	baseline
-list/list.go::method::Model.CursorDown	missing	-	baseline
-list/list.go::method::Model.CursorUp	missing	-	baseline
-list/list.go::method::Model.DisableQuitKeybindings	missing	-	baseline
-list/list.go::method::Model.FilterState	missing	-	baseline
-list/list.go::method::Model.FilterValue	missing	-	baseline
-list/list.go::method::Model.FilteringEnabled	missing	-	baseline
-list/list.go::method::Model.FullHelp	missing	-	baseline
-list/list.go::method::Model.GlobalIndex	missing	-	baseline
-list/list.go::method::Model.GoToEnd	missing	-	baseline
-list/list.go::method::Model.GoToStart	missing	-	baseline
-list/list.go::method::Model.Height	missing	-	baseline
-list/list.go::method::Model.Index	missing	-	baseline
-list/list.go::method::Model.InsertItem	missing	-	baseline
-list/list.go::method::Model.IsFiltered	missing	-	baseline
-list/list.go::method::Model.Items	missing	-	baseline
-list/list.go::method::Model.MatchesForItem	missing	-	baseline
-list/list.go::method::Model.NewStatusMessage	missing	-	baseline
-list/list.go::method::Model.NextPage	missing	-	baseline
-list/list.go::method::Model.PrevPage	missing	-	baseline
-list/list.go::method::Model.RemoveItem	missing	-	baseline
-list/list.go::method::Model.ResetFilter	missing	-	baseline
-list/list.go::method::Model.ResetSelected	missing	-	baseline
-list/list.go::method::Model.Select	missing	-	baseline
-list/list.go::method::Model.SelectedItem	missing	-	baseline
-list/list.go::method::Model.SetDelegate	missing	-	baseline
-list/list.go::method::Model.SetFilterState	missing	-	baseline
-list/list.go::method::Model.SetFilterText	missing	-	baseline
-list/list.go::method::Model.SetFilteringEnabled	missing	-	baseline
-list/list.go::method::Model.SetHeight	missing	-	baseline
-list/list.go::method::Model.SetItem	missing	-	baseline
-list/list.go::method::Model.SetItems	missing	-	baseline
-list/list.go::method::Model.SetShowFilter	missing	-	baseline
-list/list.go::method::Model.SetShowHelp	missing	-	baseline
-list/list.go::method::Model.SetShowPagination	missing	-	baseline
-list/list.go::method::Model.SetShowStatusBar	missing	-	baseline
-list/list.go::method::Model.SetShowTitle	missing	-	baseline
-list/list.go::method::Model.SetSize	missing	-	baseline
-list/list.go::method::Model.SetSpinner	missing	-	baseline
-list/list.go::method::Model.SetStatusBarItemName	missing	-	baseline
-list/list.go::method::Model.SetWidth	missing	-	baseline
-list/list.go::method::Model.SettingFilter	missing	-	baseline
-list/list.go::method::Model.ShortHelp	missing	-	baseline
-list/list.go::method::Model.ShowFilter	missing	-	baseline
-list/list.go::method::Model.ShowHelp	missing	-	baseline
-list/list.go::method::Model.ShowPagination	missing	-	baseline
-list/list.go::method::Model.ShowStatusBar	missing	-	baseline
-list/list.go::method::Model.ShowTitle	missing	-	baseline
-list/list.go::method::Model.StartSpinner	missing	-	baseline
-list/list.go::method::Model.StatusBarItemName	missing	-	baseline
-list/list.go::method::Model.StopSpinner	missing	-	baseline
-list/list.go::method::Model.ToggleSpinner	missing	-	baseline
-list/list.go::method::Model.Update	missing	-	baseline
-list/list.go::method::Model.View	missing	-	baseline
-list/list.go::method::Model.VisibleItems	missing	-	baseline
-list/list.go::method::Model.Width	missing	-	baseline
-list/list.go::struct::Model	missing	-	baseline
-list/list.go::struct::Rank	missing	-	baseline
-list/list.go::type::FilterFunc	missing	-	baseline
-list/list.go::type::FilterMatchesMsg	missing	-	baseline
-list/list.go::type::FilterState	missing	-	baseline
-list/list.go::type::Item	missing	-	baseline
-list/list.go::type::ItemDelegate	missing	-	baseline
-list/style.go::func::DefaultStyles	missing	-	baseline
-list/style.go::struct::Styles	missing	-	baseline
-paginator/paginator.go::const::Arabic	missing	-	baseline
-paginator/paginator.go::const::Dots	missing	-	baseline
-paginator/paginator.go::func::DefaultKeyMap	missing	-	baseline
-paginator/paginator.go::func::New	missing	-	baseline
-paginator/paginator.go::func::WithPerPage	missing	-	baseline
-paginator/paginator.go::func::WithTotalPages	missing	-	baseline
-paginator/paginator.go::method::Model.GetSliceBounds	missing	-	baseline
-paginator/paginator.go::method::Model.ItemsOnPage	missing	-	baseline
-paginator/paginator.go::method::Model.NextPage	missing	-	baseline
-paginator/paginator.go::method::Model.OnFirstPage	missing	-	baseline
-paginator/paginator.go::method::Model.OnLastPage	missing	-	baseline
-paginator/paginator.go::method::Model.PrevPage	missing	-	baseline
-paginator/paginator.go::method::Model.SetTotalPages	missing	-	baseline
-paginator/paginator.go::method::Model.Update	missing	-	baseline
-paginator/paginator.go::method::Model.View	missing	-	baseline
-paginator/paginator.go::struct::KeyMap	missing	-	baseline
-paginator/paginator.go::struct::Model	missing	-	baseline
-paginator/paginator.go::type::Option	missing	-	baseline
-paginator/paginator.go::type::Type	missing	-	baseline
-progress/progress.go::const::DefaultEmptyCharBlock	missing	-	baseline
-progress/progress.go::const::DefaultFullCharFullBlock	missing	-	baseline
-progress/progress.go::const::DefaultFullCharHalfBlock	missing	-	baseline
-progress/progress.go::func::New	missing	-	baseline
-progress/progress.go::func::WithColorFunc	missing	-	baseline
-progress/progress.go::func::WithColors	missing	-	baseline
-progress/progress.go::func::WithDefaultBlend	missing	-	baseline
-progress/progress.go::func::WithFillCharacters	missing	-	baseline
-progress/progress.go::func::WithScaled	missing	-	baseline
-progress/progress.go::func::WithSpringOptions	missing	-	baseline
-progress/progress.go::func::WithWidth	missing	-	baseline
-progress/progress.go::func::WithoutPercentage	missing	-	baseline
-progress/progress.go::method::Model.DecrPercent	missing	-	baseline
-progress/progress.go::method::Model.IncrPercent	missing	-	baseline
-progress/progress.go::method::Model.Init	missing	-	baseline
-progress/progress.go::method::Model.IsAnimating	missing	-	baseline
-progress/progress.go::method::Model.Percent	missing	-	baseline
-progress/progress.go::method::Model.SetPercent	missing	-	baseline
-progress/progress.go::method::Model.SetSpringOptions	missing	-	baseline
-progress/progress.go::method::Model.SetWidth	missing	-	baseline
-progress/progress.go::method::Model.Update	missing	-	baseline
-progress/progress.go::method::Model.View	missing	-	baseline
-progress/progress.go::method::Model.ViewAs	missing	-	baseline
-progress/progress.go::method::Model.Width	missing	-	baseline
-progress/progress.go::struct::FrameMsg	missing	-	baseline
-progress/progress.go::struct::Model	missing	-	baseline
-progress/progress.go::type::ColorFunc	missing	-	baseline
-progress/progress.go::type::Option	missing	-	baseline
-spinner/spinner.go::func::New	missing	-	baseline
-spinner/spinner.go::func::WithSpinner	missing	-	baseline
-spinner/spinner.go::func::WithStyle	missing	-	baseline
-spinner/spinner.go::method::Model.ID	missing	-	baseline
-spinner/spinner.go::method::Model.Tick	missing	-	baseline
-spinner/spinner.go::method::Model.Update	missing	-	baseline
-spinner/spinner.go::method::Model.View	missing	-	baseline
-spinner/spinner.go::struct::Model	missing	-	baseline
-spinner/spinner.go::struct::Spinner	missing	-	baseline
-spinner/spinner.go::struct::TickMsg	missing	-	baseline
-spinner/spinner.go::type::Option	missing	-	baseline
-stopwatch/stopwatch.go::func::New	missing	-	baseline
-stopwatch/stopwatch.go::func::WithInterval	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Elapsed	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.ID	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Init	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Reset	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Running	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Start	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Stop	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Toggle	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.Update	missing	-	baseline
-stopwatch/stopwatch.go::method::Model.View	missing	-	baseline
-stopwatch/stopwatch.go::struct::Model	missing	-	baseline
-stopwatch/stopwatch.go::struct::ResetMsg	missing	-	baseline
-stopwatch/stopwatch.go::struct::StartStopMsg	missing	-	baseline
-stopwatch/stopwatch.go::struct::TickMsg	missing	-	baseline
-stopwatch/stopwatch.go::type::Option	missing	-	baseline
-table/table.go::func::DefaultKeyMap	missing	-	baseline
-table/table.go::func::DefaultStyles	missing	-	baseline
-table/table.go::func::New	missing	-	baseline
-table/table.go::func::WithColumns	missing	-	baseline
-table/table.go::func::WithFocused	missing	-	baseline
-table/table.go::func::WithHeight	missing	-	baseline
-table/table.go::func::WithKeyMap	missing	-	baseline
-table/table.go::func::WithRows	missing	-	baseline
-table/table.go::func::WithStyles	missing	-	baseline
-table/table.go::func::WithWidth	missing	-	baseline
-table/table.go::method::KeyMap.FullHelp	missing	-	baseline
-table/table.go::method::KeyMap.ShortHelp	missing	-	baseline
-table/table.go::method::Model.Blur	missing	-	baseline
-table/table.go::method::Model.Columns	missing	-	baseline
-table/table.go::method::Model.Cursor	missing	-	baseline
-table/table.go::method::Model.Focus	missing	-	baseline
-table/table.go::method::Model.Focused	missing	-	baseline
-table/table.go::method::Model.FromValues	missing	-	baseline
-table/table.go::method::Model.GotoBottom	missing	-	baseline
-table/table.go::method::Model.GotoTop	missing	-	baseline
-table/table.go::method::Model.Height	missing	-	baseline
-table/table.go::method::Model.HelpView	missing	-	baseline
-table/table.go::method::Model.MoveDown	missing	-	baseline
-table/table.go::method::Model.MoveUp	missing	-	baseline
-table/table.go::method::Model.Rows	missing	-	baseline
-table/table.go::method::Model.SelectedRow	missing	-	baseline
-table/table.go::method::Model.SetColumns	missing	-	baseline
-table/table.go::method::Model.SetCursor	missing	-	baseline
-table/table.go::method::Model.SetHeight	missing	-	baseline
-table/table.go::method::Model.SetRows	missing	-	baseline
-table/table.go::method::Model.SetStyles	missing	-	baseline
-table/table.go::method::Model.SetWidth	missing	-	baseline
-table/table.go::method::Model.Update	missing	-	baseline
-table/table.go::method::Model.UpdateViewport	missing	-	baseline
-table/table.go::method::Model.View	missing	-	baseline
-table/table.go::method::Model.Width	missing	-	baseline
-table/table.go::struct::Column	missing	-	baseline
-table/table.go::struct::KeyMap	missing	-	baseline
-table/table.go::struct::Model	missing	-	baseline
-table/table.go::struct::Styles	missing	-	baseline
-table/table.go::type::Option	missing	-	baseline
-table/table.go::type::Row	missing	-	baseline
-textarea/selection.go::method::Model.BeginSelection	missing	-	baseline
-textarea/selection.go::method::Model.ClearSelection	missing	-	baseline
-textarea/selection.go::method::Model.EndSelection	missing	-	baseline
-textarea/selection.go::method::Model.ExtendSelection	missing	-	baseline
-textarea/selection.go::method::Model.HasSelection	missing	-	baseline
-textarea/selection.go::method::Model.PositionAt	missing	-	baseline
-textarea/selection.go::method::Model.SelectAll	missing	-	baseline
-textarea/selection.go::method::Model.SelectedText	missing	-	baseline
-textarea/selection.go::method::Model.Selection	missing	-	baseline
-textarea/selection.go::struct::Position	missing	-	baseline
-textarea/textarea.go::func::Blink	missing	-	baseline
-textarea/textarea.go::func::DefaultDarkStyles	missing	-	baseline
-textarea/textarea.go::func::DefaultKeyMap	missing	-	baseline
-textarea/textarea.go::func::DefaultLightStyles	missing	-	baseline
-textarea/textarea.go::func::DefaultStyles	missing	-	baseline
-textarea/textarea.go::func::New	missing	-	baseline
-textarea/textarea.go::func::Paste	missing	-	baseline
-textarea/textarea.go::method::Model.Blur	missing	-	baseline
-textarea/textarea.go::method::Model.Column	missing	-	baseline
-textarea/textarea.go::method::Model.CopySelection	missing	-	baseline
-textarea/textarea.go::method::Model.Cursor	missing	-	baseline
-textarea/textarea.go::method::Model.CursorDown	missing	-	baseline
-textarea/textarea.go::method::Model.CursorEnd	missing	-	baseline
-textarea/textarea.go::method::Model.CursorStart	missing	-	baseline
-textarea/textarea.go::method::Model.CursorUp	missing	-	baseline
-textarea/textarea.go::method::Model.DeleteSelection	missing	-	baseline
-textarea/textarea.go::method::Model.Focus	missing	-	baseline
-textarea/textarea.go::method::Model.Focused	missing	-	baseline
-textarea/textarea.go::method::Model.Height	missing	-	baseline
-textarea/textarea.go::method::Model.InsertRune	missing	-	baseline
-textarea/textarea.go::method::Model.InsertString	missing	-	baseline
-textarea/textarea.go::method::Model.Length	missing	-	baseline
-textarea/textarea.go::method::Model.Line	missing	-	baseline
-textarea/textarea.go::method::Model.LineCount	missing	-	baseline
-textarea/textarea.go::method::Model.LineInfo	missing	-	baseline
-textarea/textarea.go::method::Model.MoveToBegin	missing	-	baseline
-textarea/textarea.go::method::Model.MoveToEnd	missing	-	baseline
-textarea/textarea.go::method::Model.PageDown	missing	-	baseline
-textarea/textarea.go::method::Model.PageUp	missing	-	baseline
-textarea/textarea.go::method::Model.Reset	missing	-	baseline
-textarea/textarea.go::method::Model.ScrollPercent	missing	-	baseline
-textarea/textarea.go::method::Model.ScrollYOffset	missing	-	baseline
-textarea/textarea.go::method::Model.SetCursorColumn	missing	-	baseline
-textarea/textarea.go::method::Model.SetHeight	missing	-	baseline
-textarea/textarea.go::method::Model.SetPromptFunc	missing	-	baseline
-textarea/textarea.go::method::Model.SetStyles	missing	-	baseline
-textarea/textarea.go::method::Model.SetValue	missing	-	baseline
-textarea/textarea.go::method::Model.SetVirtualCursor	missing	-	baseline
-textarea/textarea.go::method::Model.SetWidth	missing	-	baseline
-textarea/textarea.go::method::Model.Styles	missing	-	baseline
-textarea/textarea.go::method::Model.Update	missing	-	baseline
-textarea/textarea.go::method::Model.Value	missing	-	baseline
-textarea/textarea.go::method::Model.View	missing	-	baseline
-textarea/textarea.go::method::Model.VirtualCursor	missing	-	baseline
-textarea/textarea.go::method::Model.Width	missing	-	baseline
-textarea/textarea.go::method::Model.Word	missing	-	baseline
-textarea/textarea.go::method::copyErrMsg.Unwrap	missing	-	baseline
-textarea/textarea.go::method::line.Hash	missing	-	baseline
-textarea/textarea.go::method::pasteErrMsg.Unwrap	missing	-	baseline
-textarea/textarea.go::struct::CursorStyle	missing	-	baseline
-textarea/textarea.go::struct::KeyMap	missing	-	baseline
-textarea/textarea.go::struct::LineInfo	missing	-	baseline
-textarea/textarea.go::struct::Model	missing	-	baseline
-textarea/textarea.go::struct::PromptInfo	missing	-	baseline
-textarea/textarea.go::struct::StyleState	missing	-	baseline
-textarea/textarea.go::struct::Styles	missing	-	baseline
-textinput/styles.go::func::DefaultDarkStyles	missing	-	baseline
-textinput/styles.go::func::DefaultLightStyles	missing	-	baseline
-textinput/styles.go::func::DefaultStyles	missing	-	baseline
-textinput/styles.go::struct::CursorStyle	missing	-	baseline
-textinput/styles.go::struct::StyleState	missing	-	baseline
-textinput/styles.go::struct::Styles	missing	-	baseline
-textinput/textinput.go::const::EchoNone	missing	-	baseline
-textinput/textinput.go::const::EchoNormal	missing	-	baseline
-textinput/textinput.go::const::EchoPassword	missing	-	baseline
-textinput/textinput.go::func::Blink	missing	-	baseline
-textinput/textinput.go::func::DefaultKeyMap	missing	-	baseline
-textinput/textinput.go::func::New	missing	-	baseline
-textinput/textinput.go::func::Paste	missing	-	baseline
-textinput/textinput.go::method::Model.AvailableSuggestions	missing	-	baseline
-textinput/textinput.go::method::Model.Blur	missing	-	baseline
-textinput/textinput.go::method::Model.CurrentSuggestion	missing	-	baseline
-textinput/textinput.go::method::Model.CurrentSuggestionIndex	missing	-	baseline
-textinput/textinput.go::method::Model.Cursor	missing	-	baseline
-textinput/textinput.go::method::Model.CursorEnd	missing	-	baseline
-textinput/textinput.go::method::Model.CursorStart	missing	-	baseline
-textinput/textinput.go::method::Model.Focus	missing	-	baseline
-textinput/textinput.go::method::Model.Focused	missing	-	baseline
-textinput/textinput.go::method::Model.MatchedSuggestions	missing	-	baseline
-textinput/textinput.go::method::Model.Position	missing	-	baseline
-textinput/textinput.go::method::Model.Reset	missing	-	baseline
-textinput/textinput.go::method::Model.SetCursor	missing	-	baseline
-textinput/textinput.go::method::Model.SetStyles	missing	-	baseline
-textinput/textinput.go::method::Model.SetSuggestions	missing	-	baseline
-textinput/textinput.go::method::Model.SetValue	missing	-	baseline
-textinput/textinput.go::method::Model.SetVirtualCursor	missing	-	baseline
-textinput/textinput.go::method::Model.SetWidth	missing	-	baseline
-textinput/textinput.go::method::Model.Styles	missing	-	baseline
-textinput/textinput.go::method::Model.Update	missing	-	baseline
-textinput/textinput.go::method::Model.Value	missing	-	baseline
-textinput/textinput.go::method::Model.View	missing	-	baseline
-textinput/textinput.go::method::Model.VirtualCursor	missing	-	baseline
-textinput/textinput.go::method::Model.Width	missing	-	baseline
-textinput/textinput.go::method::pasteErrMsg.Unwrap	missing	-	baseline
-textinput/textinput.go::struct::KeyMap	missing	-	baseline
-textinput/textinput.go::struct::Model	missing	-	baseline
-textinput/textinput.go::type::EchoMode	missing	-	baseline
-textinput/textinput.go::type::ValidateFunc	missing	-	baseline
-timer/timer.go::func::New	missing	-	baseline
-timer/timer.go::func::WithInterval	missing	-	baseline
-timer/timer.go::method::Model.ID	missing	-	baseline
-timer/timer.go::method::Model.Init	missing	-	baseline
-timer/timer.go::method::Model.Running	missing	-	baseline
-timer/timer.go::method::Model.Start	missing	-	baseline
-timer/timer.go::method::Model.Stop	missing	-	baseline
-timer/timer.go::method::Model.Timedout	missing	-	baseline
-timer/timer.go::method::Model.Toggle	missing	-	baseline
-timer/timer.go::method::Model.Update	missing	-	baseline
-timer/timer.go::method::Model.View	missing	-	baseline
-timer/timer.go::struct::Model	missing	-	baseline
-timer/timer.go::struct::StartStopMsg	missing	-	baseline
-timer/timer.go::struct::TickMsg	missing	-	baseline
-timer/timer.go::struct::TimeoutMsg	missing	-	baseline
-timer/timer.go::type::Option	missing	-	baseline
-tree/node.go::func::NewNode	missing	-	baseline
-tree/node.go::func::Root	missing	-	baseline
-tree/node.go::method::Node.AllNodes	missing	-	baseline
-tree/node.go::method::Node.Child	missing	-	baseline
-tree/node.go::method::Node.ChildNodes	missing	-	baseline
-tree/node.go::method::Node.Children	missing	-	baseline
-tree/node.go::method::Node.Close	missing	-	baseline
-tree/node.go::method::Node.Enumerator	missing	-	baseline
-tree/node.go::method::Node.EnumeratorStyle	missing	-	baseline
-tree/node.go::method::Node.EnumeratorStyleFunc	missing	-	baseline
-tree/node.go::method::Node.GivenValue	missing	-	baseline
-tree/node.go::method::Node.Height	missing	-	baseline
-tree/node.go::method::Node.Hidden	missing	-	baseline
-tree/node.go::method::Node.Indenter	missing	-	baseline
-tree/node.go::method::Node.IndenterStyle	missing	-	baseline
-tree/node.go::method::Node.IndenterStyleFunc	missing	-	baseline
-tree/node.go::method::Node.Indicator	missing	-	baseline
-tree/node.go::method::Node.IsOpen	missing	-	baseline
-tree/node.go::method::Node.IsSelected	missing	-	baseline
-tree/node.go::method::Node.ItemStyle	missing	-	baseline
-tree/node.go::method::Node.ItemStyleFunc	missing	-	baseline
-tree/node.go::method::Node.LineOffset	missing	-	baseline
-tree/node.go::method::Node.Open	missing	-	baseline
-tree/node.go::method::Node.RootStyle	missing	-	baseline
-tree/node.go::method::Node.SetHidden	missing	-	baseline
-tree/node.go::method::Node.SetValue	missing	-	baseline
-tree/node.go::method::Node.Size	missing	-	baseline
-tree/node.go::method::Node.String	missing	-	baseline
-tree/node.go::method::Node.Value	missing	-	baseline
-tree/node.go::method::Node.YOffset	missing	-	baseline
-tree/node.go::method::Nodes.At	missing	-	baseline
-tree/node.go::method::Nodes.Length	missing	-	baseline
-tree/node.go::struct::Node	missing	-	baseline
-tree/node.go::type::Nodes	missing	-	baseline
-tree/styles.go::func::DefaultDarkStyles	missing	-	baseline
-tree/styles.go::func::DefaultLightStyles	missing	-	baseline
-tree/styles.go::func::DefaultStyles	missing	-	baseline
-tree/styles.go::struct::Styles	missing	-	baseline
-tree/styles.go::type::StyleFunc	missing	-	baseline
-tree/tree.go::func::DefaultKeyMap	missing	-	baseline
-tree/tree.go::func::New	missing	-	baseline
-tree/tree.go::method::Model.AllNodes	missing	-	baseline
-tree/tree.go::method::Model.CloseCurrentNode	missing	-	baseline
-tree/tree.go::method::Model.Down	missing	-	baseline
-tree/tree.go::method::Model.Enumerator	missing	-	baseline
-tree/tree.go::method::Model.FullHelp	missing	-	baseline
-tree/tree.go::method::Model.GoToBottom	missing	-	baseline
-tree/tree.go::method::Model.GoToTop	missing	-	baseline
-tree/tree.go::method::Model.HalfPageDown	missing	-	baseline
-tree/tree.go::method::Model.HalfPageUp	missing	-	baseline
-tree/tree.go::method::Model.Height	missing	-	baseline
-tree/tree.go::method::Model.Indenter	missing	-	baseline
-tree/tree.go::method::Model.Node	missing	-	baseline
-tree/tree.go::method::Model.NodeAtCurrentOffset	missing	-	baseline
-tree/tree.go::method::Model.OpenCurrentNode	missing	-	baseline
-tree/tree.go::method::Model.PageDown	missing	-	baseline
-tree/tree.go::method::Model.PageUp	missing	-	baseline
-tree/tree.go::method::Model.Root	missing	-	baseline
-tree/tree.go::method::Model.SetAdditionalFullHelpKeys	missing	-	baseline
-tree/tree.go::method::Model.SetAdditionalShortHelpKeys	missing	-	baseline
-tree/tree.go::method::Model.SetClosedCharacter	missing	-	baseline
-tree/tree.go::method::Model.SetCursorCharacter	missing	-	baseline
-tree/tree.go::method::Model.SetHeight	missing	-	baseline
-tree/tree.go::method::Model.SetNodes	missing	-	baseline
-tree/tree.go::method::Model.SetOpenCharacter	missing	-	baseline
-tree/tree.go::method::Model.SetScrollOff	missing	-	baseline
-tree/tree.go::method::Model.SetShowHelp	missing	-	baseline
-tree/tree.go::method::Model.SetSize	missing	-	baseline
-tree/tree.go::method::Model.SetStyles	missing	-	baseline
-tree/tree.go::method::Model.SetViewportYOffset	missing	-	baseline
-tree/tree.go::method::Model.SetWidth	missing	-	baseline
-tree/tree.go::method::Model.SetYOffset	missing	-	baseline
-tree/tree.go::method::Model.ShortHelp	missing	-	baseline
-tree/tree.go::method::Model.ToggleCurrentNode	missing	-	baseline
-tree/tree.go::method::Model.Up	missing	-	baseline
-tree/tree.go::method::Model.Update	missing	-	baseline
-tree/tree.go::method::Model.View	missing	-	baseline
-tree/tree.go::method::Model.ViewportYOffset	missing	-	baseline
-tree/tree.go::method::Model.Width	missing	-	baseline
-tree/tree.go::method::Model.YOffset	missing	-	baseline
-tree/tree.go::struct::KeyMap	missing	-	baseline
-tree/tree.go::struct::Model	missing	-	baseline
-viewport/keymap.go::func::DefaultKeyMap	missing	-	baseline
-viewport/keymap.go::struct::KeyMap	missing	-	baseline
-viewport/viewport.go::func::New	missing	-	baseline
-viewport/viewport.go::func::WithHeight	missing	-	baseline
-viewport/viewport.go::func::WithWidth	missing	-	baseline
-viewport/viewport.go::method::Model.AtBottom	missing	-	baseline
-viewport/viewport.go::method::Model.AtTop	missing	-	baseline
-viewport/viewport.go::method::Model.ClearHighlights	missing	-	baseline
-viewport/viewport.go::method::Model.EnsureVisible	missing	-	baseline
-viewport/viewport.go::method::Model.GetContent	missing	-	baseline
-viewport/viewport.go::method::Model.GotoBottom	missing	-	baseline
-viewport/viewport.go::method::Model.GotoTop	missing	-	baseline
-viewport/viewport.go::method::Model.HalfPageDown	missing	-	baseline
-viewport/viewport.go::method::Model.HalfPageUp	missing	-	baseline
-viewport/viewport.go::method::Model.Height	missing	-	baseline
-viewport/viewport.go::method::Model.HighlightNext	missing	-	baseline
-viewport/viewport.go::method::Model.HighlightPrevious	missing	-	baseline
-viewport/viewport.go::method::Model.HorizontalScrollPercent	missing	-	baseline
-viewport/viewport.go::method::Model.Init	missing	-	baseline
-viewport/viewport.go::method::Model.PageDown	missing	-	baseline
-viewport/viewport.go::method::Model.PageUp	missing	-	baseline
-viewport/viewport.go::method::Model.PastBottom	missing	-	baseline
-viewport/viewport.go::method::Model.ScrollDown	missing	-	baseline
-viewport/viewport.go::method::Model.ScrollLeft	missing	-	baseline
-viewport/viewport.go::method::Model.ScrollPercent	missing	-	baseline
-viewport/viewport.go::method::Model.ScrollRight	missing	-	baseline
-viewport/viewport.go::method::Model.ScrollUp	missing	-	baseline
-viewport/viewport.go::method::Model.SetContent	missing	-	baseline
-viewport/viewport.go::method::Model.SetContentLines	missing	-	baseline
-viewport/viewport.go::method::Model.SetHeight	missing	-	baseline
-viewport/viewport.go::method::Model.SetHighlights	missing	-	baseline
-viewport/viewport.go::method::Model.SetHorizontalStep	missing	-	baseline
-viewport/viewport.go::method::Model.SetWidth	missing	-	baseline
-viewport/viewport.go::method::Model.SetXOffset	missing	-	baseline
-viewport/viewport.go::method::Model.SetYOffset	missing	-	baseline
-viewport/viewport.go::method::Model.TotalLineCount	missing	-	baseline
-viewport/viewport.go::method::Model.Update	missing	-	baseline
-viewport/viewport.go::method::Model.View	missing	-	baseline
-viewport/viewport.go::method::Model.VisibleLineCount	missing	-	baseline
-viewport/viewport.go::method::Model.Width	missing	-	baseline
-viewport/viewport.go::method::Model.XOffset	missing	-	baseline
-viewport/viewport.go::method::Model.YOffset	missing	-	baseline
-viewport/viewport.go::struct::GutterContext	missing	-	baseline
-viewport/viewport.go::struct::Model	missing	-	baseline
-viewport/viewport.go::type::GutterFunc	missing	-	baseline
-viewport/viewport.go::type::Option	missing	-	baseline
+cursor/cursor.go::const::CursorBlink	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::const::CursorHide	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::const::CursorStatic	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::func::Blink	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::func::New	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Mode.String	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.Blink	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.Blur	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.Focus	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.Mode	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.SetChar	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.SetMode	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.Update	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::method::Model.View	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::struct::BlinkMsg	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::struct::Model	mapped	src/bubbles/cursor.cr	all specs green
+cursor/cursor.go::type::Mode	mapped	src/bubbles/cursor.cr	all specs green
+filepicker/filepicker.go::func::DefaultKeyMap	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::func::DefaultStyles	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::func::New	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.DidSelectDisabledFile	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.DidSelectFile	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.Height	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.HighlightedPath	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.Init	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.SetHeight	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.Update	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::method::Model.View	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::struct::KeyMap	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::struct::Model	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/filepicker.go::struct::Styles	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/hidden_unix.go::func::IsHidden	mapped	src/bubbles/filepicker.cr	all specs green
+filepicker/hidden_windows.go::func::IsHidden	mapped	src/bubbles/filepicker.cr	all specs green
+help/help.go::func::DefaultDarkStyles	mapped	src/bubbles/help.cr	all specs green
+help/help.go::func::DefaultLightStyles	mapped	src/bubbles/help.cr	all specs green
+help/help.go::func::DefaultStyles	mapped	src/bubbles/help.cr	all specs green
+help/help.go::func::New	mapped	src/bubbles/help.cr	all specs green
+help/help.go::method::Model.FullHelpView	mapped	src/bubbles/help.cr	all specs green
+help/help.go::method::Model.SetWidth	mapped	src/bubbles/help.cr	all specs green
+help/help.go::method::Model.ShortHelpView	mapped	src/bubbles/help.cr	all specs green
+help/help.go::method::Model.Update	mapped	src/bubbles/help.cr	all specs green
+help/help.go::method::Model.View	mapped	src/bubbles/help.cr	all specs green
+help/help.go::method::Model.Width	mapped	src/bubbles/help.cr	all specs green
+help/help.go::struct::Model	mapped	src/bubbles/help.cr	all specs green
+help/help.go::struct::Styles	mapped	src/bubbles/help.cr	all specs green
+help/help.go::type::KeyMap	mapped	src/bubbles/help.cr	all specs green
+internal/memoization/memoization.go::method::HInt.Hash	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::method::HString.Hash	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::method::T].Capacity	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::method::T].Get	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::method::T].Set	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::method::T].Size	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::struct::MemoCache	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::type::HInt	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::type::HString	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/memoization/memoization.go::type::Hasher	mapped	src/bubbles/internal/memoization.cr	all specs green
+internal/runeutil/runeutil.go::func::NewSanitizer	mapped	src/bubbles/internal/runeutil.cr	all specs green
+internal/runeutil/runeutil.go::func::ReplaceNewlines	mapped	src/bubbles/internal/runeutil.cr	all specs green
+internal/runeutil/runeutil.go::func::ReplaceTabs	mapped	src/bubbles/internal/runeutil.cr	all specs green
+internal/runeutil/runeutil.go::method::sanitizer.Sanitize	mapped	src/bubbles/internal/runeutil.cr	all specs green
+internal/runeutil/runeutil.go::type::Option	mapped	src/bubbles/internal/runeutil.cr	all specs green
+internal/runeutil/runeutil.go::type::Sanitizer	mapped	src/bubbles/internal/runeutil.cr	all specs green
+key/key.go::func::NewBinding	mapped	src/bubbles/key.cr	all specs green
+key/key.go::func::WithDisabled	mapped	src/bubbles/key.cr	all specs green
+key/key.go::func::WithHelp	mapped	src/bubbles/key.cr	all specs green
+key/key.go::func::WithKeys	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.Enabled	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.Help	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.Keys	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.SetEnabled	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.SetHelp	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.SetKeys	mapped	src/bubbles/key.cr	all specs green
+key/key.go::method::Binding.Unbind	mapped	src/bubbles/key.cr	all specs green
+key/key.go::struct::Binding	mapped	src/bubbles/key.cr	all specs green
+key/key.go::struct::Help	mapped	src/bubbles/key.cr	all specs green
+key/key.go::type::BindingOpt	mapped	src/bubbles/key.cr	all specs green
+list/defaultitem.go::func::NewDefaultDelegate	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::func::NewDefaultItemStyles	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.FullHelp	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.Height	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.Render	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.SetHeight	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.SetSpacing	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.ShortHelp	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.Spacing	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::method::DefaultDelegate.Update	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::struct::DefaultDelegate	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::struct::DefaultItemStyles	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/defaultitem.go::type::DefaultItem	mapped	src/bubbles/list/defaultitem.cr	all specs green
+list/keys.go::func::DefaultKeyMap	mapped	src/bubbles/list/keys.cr	all specs green
+list/keys.go::struct::KeyMap	mapped	src/bubbles/list/keys.cr	all specs green
+list/list.go::const::FilterApplied	mapped	src/bubbles/list.cr	all specs green
+list/list.go::const::Filtering	mapped	src/bubbles/list.cr	all specs green
+list/list.go::const::Unfiltered	mapped	src/bubbles/list.cr	all specs green
+list/list.go::func::DefaultFilter	mapped	src/bubbles/list.cr	all specs green
+list/list.go::func::New	mapped	src/bubbles/list.cr	all specs green
+list/list.go::func::UnsortedFilter	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::FilterState.String	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Cursor	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.CursorDown	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.CursorUp	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.DisableQuitKeybindings	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.FilterState	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.FilterValue	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.FilteringEnabled	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.FullHelp	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.GlobalIndex	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.GoToEnd	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.GoToStart	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Height	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Index	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.InsertItem	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.IsFiltered	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Items	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.MatchesForItem	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.NewStatusMessage	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.NextPage	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.PrevPage	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.RemoveItem	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ResetFilter	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ResetSelected	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Select	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SelectedItem	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetDelegate	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetFilterState	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetFilterText	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetFilteringEnabled	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetHeight	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetItem	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetItems	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetShowFilter	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetShowHelp	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetShowPagination	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetShowStatusBar	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetShowTitle	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetSize	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetSpinner	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetStatusBarItemName	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SetWidth	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.SettingFilter	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ShortHelp	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ShowFilter	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ShowHelp	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ShowPagination	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ShowStatusBar	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ShowTitle	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.StartSpinner	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.StatusBarItemName	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.StopSpinner	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.ToggleSpinner	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Update	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.View	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.VisibleItems	mapped	src/bubbles/list.cr	all specs green
+list/list.go::method::Model.Width	mapped	src/bubbles/list.cr	all specs green
+list/list.go::struct::Model	mapped	src/bubbles/list.cr	all specs green
+list/list.go::struct::Rank	mapped	src/bubbles/list.cr	all specs green
+list/list.go::type::FilterFunc	mapped	src/bubbles/list.cr	all specs green
+list/list.go::type::FilterMatchesMsg	mapped	src/bubbles/list.cr	all specs green
+list/list.go::type::FilterState	mapped	src/bubbles/list.cr	all specs green
+list/list.go::type::Item	mapped	src/bubbles/list.cr	all specs green
+list/list.go::type::ItemDelegate	mapped	src/bubbles/list.cr	all specs green
+list/style.go::func::DefaultStyles	mapped	src/bubbles/list/style.cr	all specs green
+list/style.go::struct::Styles	mapped	src/bubbles/list/style.cr	all specs green
+paginator/paginator.go::const::Arabic	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::const::Dots	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::func::DefaultKeyMap	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::func::New	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::func::WithPerPage	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::func::WithTotalPages	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.GetSliceBounds	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.ItemsOnPage	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.NextPage	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.OnFirstPage	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.OnLastPage	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.PrevPage	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.SetTotalPages	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.Update	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::method::Model.View	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::struct::KeyMap	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::struct::Model	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::type::Option	mapped	src/bubbles/paginator.cr	all specs green
+paginator/paginator.go::type::Type	mapped	src/bubbles/paginator.cr	all specs green
+progress/progress.go::const::DefaultEmptyCharBlock	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::const::DefaultFullCharFullBlock	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::const::DefaultFullCharHalfBlock	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::New	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithColorFunc	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithColors	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithDefaultBlend	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithFillCharacters	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithScaled	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithSpringOptions	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithWidth	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::func::WithoutPercentage	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.DecrPercent	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.IncrPercent	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.Init	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.IsAnimating	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.Percent	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.SetPercent	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.SetSpringOptions	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.SetWidth	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.Update	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.View	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.ViewAs	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::method::Model.Width	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::struct::FrameMsg	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::struct::Model	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::type::ColorFunc	mapped	src/bubbles/progress.cr	all specs green
+progress/progress.go::type::Option	mapped	src/bubbles/progress.cr	all specs green
+spinner/spinner.go::func::New	mapped	src/bubbles/spinner.cr	Exact Go logic with variadic options
+spinner/spinner.go::func::WithSpinner	mapped	src/bubbles/spinner.cr	Returns Option that sets spinner
+spinner/spinner.go::func::WithStyle	mapped	src/bubbles/spinner.cr	Returns Option that sets style
+spinner/spinner.go::method::Model.ID	mapped	src/bubbles/spinner.cr	Returns spinner's unique ID
+spinner/spinner.go::method::Model.Tick	mapped	src/bubbles/spinner.cr	Returns TickMsg with time, id, tag
+spinner/spinner.go::method::Model.Update	mapped	src/bubbles/spinner.cr	Exact Go logic with ID/tag filtering
+spinner/spinner.go::method::Model.View	mapped	src/bubbles/spinner.cr	Renders frame with style, error check
+spinner/spinner.go::struct::Model	mapped	src/bubbles/spinner.cr	Public spinner/style, private frame/id/tag
+spinner/spinner.go::struct::Spinner	mapped	src/bubbles/spinner.cr	Frames and FPS fields
+spinner/spinner.go::struct::TickMsg	mapped	src/bubbles/spinner.cr	Public time/id, private tag
+spinner/spinner.go::type::Option	mapped	src/bubbles/spinner.cr	Proc(Model, Nil) matches Go func(*Model)
+stopwatch/stopwatch.go::func::New	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::func::WithInterval	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Elapsed	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.ID	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Init	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Reset	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Running	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Start	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Stop	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Toggle	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.Update	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::method::Model.View	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::struct::Model	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::struct::ResetMsg	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::struct::StartStopMsg	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::struct::TickMsg	mapped	src/bubbles/stopwatch.cr	all specs green
+stopwatch/stopwatch.go::type::Option	mapped	src/bubbles/stopwatch.cr	all specs green
+table/table.go::func::DefaultKeyMap	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::DefaultStyles	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::New	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithColumns	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithFocused	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithHeight	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithKeyMap	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithRows	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithStyles	mapped	src/bubbles/table.cr	all specs green
+table/table.go::func::WithWidth	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::KeyMap.FullHelp	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::KeyMap.ShortHelp	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Blur	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Columns	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Cursor	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Focus	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Focused	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.FromValues	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.GotoBottom	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.GotoTop	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Height	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.HelpView	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.MoveDown	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.MoveUp	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Rows	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SelectedRow	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SetColumns	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SetCursor	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SetHeight	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SetRows	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SetStyles	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.SetWidth	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Update	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.UpdateViewport	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.View	mapped	src/bubbles/table.cr	all specs green
+table/table.go::method::Model.Width	mapped	src/bubbles/table.cr	all specs green
+table/table.go::struct::Column	mapped	src/bubbles/table.cr	all specs green
+table/table.go::struct::KeyMap	mapped	src/bubbles/table.cr	all specs green
+table/table.go::struct::Model	mapped	src/bubbles/table.cr	all specs green
+table/table.go::struct::Styles	mapped	src/bubbles/table.cr	all specs green
+table/table.go::type::Option	mapped	src/bubbles/table.cr	all specs green
+table/table.go::type::Row	mapped	src/bubbles/table.cr	all specs green
+textarea/selection.go::method::Model.BeginSelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.ClearSelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.EndSelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.ExtendSelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.HasSelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.PositionAt	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.SelectAll	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.SelectedText	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::method::Model.Selection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/selection.go::struct::Position	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea.go::func::Blink	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::func::DefaultDarkStyles	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::func::DefaultKeyMap	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::func::DefaultLightStyles	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::func::DefaultStyles	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::func::New	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::func::Paste	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Blur	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Column	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.CopySelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea.go::method::Model.Cursor	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.CursorDown	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.CursorEnd	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.CursorStart	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.CursorUp	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.DeleteSelection	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea.go::method::Model.Focus	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Focused	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Height	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.InsertRune	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.InsertString	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Length	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Line	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.LineCount	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.LineInfo	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.MoveToBegin	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.MoveToEnd	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.PageDown	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.PageUp	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Reset	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.ScrollPercent	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.ScrollYOffset	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetCursorColumn	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetHeight	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetPromptFunc	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetStyles	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetValue	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetVirtualCursor	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.SetWidth	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Styles	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Update	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Value	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.View	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.VirtualCursor	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Width	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::Model.Word	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::copyErrMsg.Unwrap	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea.go::method::line.Hash	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::method::pasteErrMsg.Unwrap	mapped	src/bubbles/textarea.cr	textarea selection/copy/graphemes (v2.2.2)
+textarea/textarea.go::struct::CursorStyle	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::struct::KeyMap	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::struct::LineInfo	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::struct::Model	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::struct::PromptInfo	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::struct::StyleState	mapped	src/bubbles/textarea.cr	all specs green
+textarea/textarea.go::struct::Styles	mapped	src/bubbles/textarea.cr	all specs green
+textinput/styles.go::func::DefaultDarkStyles	mapped	src/bubbles/textinput.cr	all specs green
+textinput/styles.go::func::DefaultLightStyles	mapped	src/bubbles/textinput.cr	all specs green
+textinput/styles.go::func::DefaultStyles	mapped	src/bubbles/textinput.cr	all specs green
+textinput/styles.go::struct::CursorStyle	mapped	src/bubbles/textinput.cr	all specs green
+textinput/styles.go::struct::StyleState	mapped	src/bubbles/textinput.cr	all specs green
+textinput/styles.go::struct::Styles	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::const::EchoNone	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::const::EchoNormal	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::const::EchoPassword	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::func::Blink	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::func::DefaultKeyMap	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::func::New	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::func::Paste	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.AvailableSuggestions	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Blur	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.CurrentSuggestion	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.CurrentSuggestionIndex	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Cursor	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.CursorEnd	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.CursorStart	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Focus	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Focused	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.MatchedSuggestions	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Position	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Reset	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.SetCursor	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.SetStyles	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.SetSuggestions	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.SetValue	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.SetVirtualCursor	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.SetWidth	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Styles	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Update	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Value	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.View	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.VirtualCursor	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::Model.Width	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::method::pasteErrMsg.Unwrap	mapped	src/bubbles/textinput.cr	v2.2.2 textinput delta
+textinput/textinput.go::struct::KeyMap	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::struct::Model	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::type::EchoMode	mapped	src/bubbles/textinput.cr	all specs green
+textinput/textinput.go::type::ValidateFunc	mapped	src/bubbles/textinput.cr	all specs green
+timer/timer.go::func::New	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::func::WithInterval	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.ID	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Init	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Running	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Start	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Stop	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Timedout	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Toggle	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.Update	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::method::Model.View	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::struct::Model	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::struct::StartStopMsg	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::struct::TickMsg	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::struct::TimeoutMsg	mapped	src/bubbles/timer.cr	all specs green
+timer/timer.go::type::Option	mapped	src/bubbles/timer.cr	all specs green
+tree/node.go::func::NewNode	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::func::Root	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.AllNodes	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Child	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.ChildNodes	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Children	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Close	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Enumerator	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.EnumeratorStyle	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.EnumeratorStyleFunc	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.GivenValue	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Height	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Hidden	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Indenter	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.IndenterStyle	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.IndenterStyleFunc	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Indicator	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.IsOpen	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.IsSelected	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.ItemStyle	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.ItemStyleFunc	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.LineOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Open	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.RootStyle	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.SetHidden	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.SetValue	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Size	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.String	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.Value	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Node.YOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Nodes.At	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::method::Nodes.Length	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::struct::Node	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/node.go::type::Nodes	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/styles.go::func::DefaultDarkStyles	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/styles.go::func::DefaultLightStyles	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/styles.go::func::DefaultStyles	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/styles.go::struct::Styles	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/styles.go::type::StyleFunc	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::func::DefaultKeyMap	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::func::New	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.AllNodes	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.CloseCurrentNode	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Down	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Enumerator	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.FullHelp	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.GoToBottom	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.GoToTop	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.HalfPageDown	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.HalfPageUp	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Height	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Indenter	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Node	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.NodeAtCurrentOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.OpenCurrentNode	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.PageDown	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.PageUp	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Root	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetAdditionalFullHelpKeys	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetAdditionalShortHelpKeys	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetClosedCharacter	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetCursorCharacter	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetHeight	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetNodes	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetOpenCharacter	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetScrollOff	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetShowHelp	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetSize	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetStyles	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetViewportYOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetWidth	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.SetYOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.ShortHelp	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.ToggleCurrentNode	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Up	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Update	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.View	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.ViewportYOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.Width	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::method::Model.YOffset	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::struct::KeyMap	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+tree/tree.go::struct::Model	mapped	src/bubbles/tree.cr	tree bubble (v2.2.2)
+viewport/keymap.go::func::DefaultKeyMap	mapped	src/bubbles/viewport.cr	all specs green
+viewport/keymap.go::struct::KeyMap	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::func::New	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::func::WithHeight	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::func::WithWidth	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.AtBottom	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.AtTop	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.ClearHighlights	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.EnsureVisible	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.GetContent	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.GotoBottom	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.GotoTop	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.HalfPageDown	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.HalfPageUp	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.Height	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.HighlightNext	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.HighlightPrevious	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.HorizontalScrollPercent	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.Init	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.PageDown	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.PageUp	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.PastBottom	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.ScrollDown	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.ScrollLeft	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.ScrollPercent	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.ScrollRight	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.ScrollUp	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetContent	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetContentLines	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetHeight	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetHighlights	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetHorizontalStep	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetWidth	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetXOffset	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.SetYOffset	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.TotalLineCount	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.Update	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.View	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.VisibleLineCount	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.Width	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.XOffset	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::method::Model.YOffset	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::struct::GutterContext	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::struct::Model	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::type::GutterFunc	mapped	src/bubbles/viewport.cr	all specs green
+viewport/viewport.go::type::Option	mapped	src/bubbles/viewport.cr	all specs green

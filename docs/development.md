@@ -74,11 +74,21 @@ crystal tool format --check
 ameba
 crystal spec
 rumdl fmt docs/ *.md
+
+# Parity gates: no drift between the ledgers and vendor/bubbles
+for gate in source_parity test_parity port_inventory; do
+  bash scripts/check_go_${gate}.sh
+done
 ```
 
-Parity artifacts are refreshed only on an intentional upstream bump. Use the
-installed `cross-language-crystal-parity` skill scripts; the copies under
-`scripts/` are historical. See
+Parity artifacts are refreshed only on an intentional upstream bump. The
+`scripts/` copies are a trimmed version of the installed
+`cross-language-crystal-parity` skill — enough for the drift gates and manifest
+refreshes this repo needs, and they default to `vendor/bubbles` as the tree
+being compared. Use the skill scripts directly when you need the full toolchain
+(multi-language extractors, completion gate). See
+[Porting Parity](porting-parity.md#verification-commands) for the individual
+commands and
 [plans/vendor-v2.2.2.md](../plans/vendor-v2.2.2.md) for the last refresh.
 
 ## Example GIFs
