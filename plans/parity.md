@@ -15,16 +15,23 @@ selection/copy, and the remaining component deltas.
   v2.2.2 (`0c1a491`). The tag includes the tree bubble, textarea
   selection/copy, all v2.2.2 component deltas, the viewport highlight fix, and
   locally recorded GIFs.
-- **Dependency stack verified:** ultraviolet 1.1.7, colorprofile 0.1.1, the
-  newer ansi commit, and `dsisnero/terminfo` 0.8.2 (the old `docelic/terminfo`
-  repository is gone). `shards install` now succeeds from scratch.
-- **Consumer:** `bubbletea-examples` pins `bubbles: tag: v2.2.2`, is green
-  (82 examples, 0 failures, 12 pending), and now records its README GIFs from
-  our Crystal examples (`make gifs`).
-- **Known flake:** `examples/send_msg` can fail when the full example suite is
-  under load because its capture uses short sleeps; it passes standalone and on
-  rerun. Stabilize the pacing before treating a single full-suite failure as a
-  regression.
+- **Dependency stack verified:** ultraviolet **1.1.9**, ansi **`4b19c7b`**
+  (the walk fix plus a vendored uax29 grapheme splitter, which drops the
+  `textseg` requirement from this path), colorprofile 0.1.1, lipgloss 2.0.1,
+  harmonica 0.8.0, nucleoc `2c8222`, similar `52cfbb2`, and
+  `dsisnero/terminfo` 0.8.2 (the old `docelic/terminfo` repository is gone).
+  `shards install` succeeds from scratch with this stack.
+- **Consumer:** `bubbletea-examples` pins `bubbles: tag: v2.2.2`, records its
+  README GIFs from our Crystal examples (`make gifs`), and has moved to the
+  same stack (ultraviolet 1.1.9, ansi `4b19c7b`). Its suite is green with 8
+  pending specs: all five approximation examples landed since the release, and
+  what is left is `canvas` (needs the `teatest` dev shard), `chat` and
+  `colorprofile` (golden fixtures never generated), and the four documented
+  renderer/stream ones (`focus_blur`, `paginator`, `set_terminal_color`,
+  `space`, `textarea`). See `bubbletea.cr/plans/parity.md`.
+- **Known flake (resolved):** `examples/send_msg` used to fail when the full
+  example suite was under load because its capture used short sleeps; the
+  consumer made that capture deterministic (`bubbletea-examples` `f077d6a`).
 - **Post-release audit of `src/`** (upstream is still v2.2.2 — nothing newer to
   vendor): the two remaining `TODO`s in the port were closed. `Textarea.paste`
   was a stub that returned an empty `PasteMsg`, so the `ctrl+v` binding pasted
