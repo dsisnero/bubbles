@@ -13,6 +13,14 @@ Changes are grouped by release date and category. Only user-facing changes are i
   returns `PasteErrMsg` when the read fails, as upstream does.
 
 ### Changed
+- **Textarea layout cost** — typing into a document re-measured and re-segmented
+  every line on every keystroke. Three fixes: cluster splitting now uses the
+  ANSI splitter (`incb: false`, with the old `textseg` path kept for text that
+  contains control bytes), `display_width` has an ASCII fast path so measuring a
+  line no longer segments each growing prefix, and the wrap cache keeps Go's
+  `maxLines` capacity instead of being rebuilt on every update. 50 keystrokes in
+  a 100-line document: 12 s → 0.11 s; a 800-line document: 71 s → 2.3 s.
+  `set_value` for 800 lines: 354 ms → 19 ms.
 - **Duration formatting matches Go** — timer and stopwatch used a simplified
   formatter that printed `us` instead of `µs` and only handled exact
   microsecond/millisecond multiples (`1.5ms` rendered as `1500us`). Both now

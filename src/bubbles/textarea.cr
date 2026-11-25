@@ -458,18 +458,43 @@ module Bubbles
     ]
 
     # graphemeClusters splits text into grapheme clusters, merging Indic
-    # conjuncts that TextSegment splits.
+    # conjuncts that the splitter leaves separate.
+    #
+    # The ANSI splitter does the segmentation with `incb: false`, which hands
+    # back the same split conjuncts `TextSegment` did, and `linker_cluster?`
+    # below joins them exactly as before. It is the linear splitter, so wrapping
+    # a document no longer costs ~0.5 ms per line: typing into a 100-line
+    # textarea used to take ~150 ms per keystroke because every keystroke
+    # re-wrapped the buffer through the `textseg` shard.
+    #
+    # The ANSI iterator drops control bytes, but a tab (or any other C0 byte) is
+    # legitimate textarea content, so strings that contain one keep the old
+    # `TextSegment` path rather than losing the byte in the wrapped output.
     def self.grapheme_clusters(text : String) : Array(Array(Char))
       clusters = [] of Array(Char)
-      TextSegment.each_grapheme(text) do |cluster|
-        chars = cluster.str.chars
-        if !clusters.empty? && linker_cluster?(clusters.last)
-          clusters.last.concat(chars)
-        else
-          clusters << chars
+
+      if text.each_char.any? { |char| char.ord < 0x20 || char.ord == 0x7f }
+        TextSegment.each_grapheme(text) do |cluster|
+          append_cluster(clusters, cluster.str)
         end
+        return clusters
+      end
+
+      Ansi.each_grapheme_cluster(text, incb: false) do |cluster, _width|
+        append_cluster(clusters, cluster)
       end
       clusters
+    end
+
+    # append_cluster adds *text* to *clusters*, joining it to the previous
+    # cluster when an Indic linker holds them together.
+    private def self.append_cluster(clusters : Array(Array(Char)), text : String) : Nil
+      chars = text.chars
+      if !clusters.empty? && linker_cluster?(clusters.last)
+        clusters.last.concat(chars)
+      else
+        clusters << chars
+      end
     end
 
     # linkerCluster reports whether the next cluster should join this one.
@@ -514,6 +539,18 @@ module Bubbles
     # cluster widths like uniseg.StringWidth: emoji sequences are two cells,
     # other clusters sum their code points.
     def self.display_width(text : String) : Int32
+      # Printable ASCII is one cell per byte and no ASCII byte joins the next
+      # one into a cluster, so the common case needs neither segmentation nor a
+      # width table. `wrap` measures every growing prefix of a line, so this
+      # path is what keeps wrapping a document from being quadratic work.
+      if text.ascii_only?
+        total = 0
+        text.each_byte do |byte|
+          total += 1 if byte >= 0x20 && byte != 0x7f
+        end
+        return total
+      end
+
       total = 0
       grapheme_clusters(text).each do |cluster|
         if cluster.any? { |char| emoji_like?(char) }
@@ -2215,11 +2252,6 @@ module Bubbles
         # Ensure current line exists
         if @value[@row].nil?
           @value[@row] = [] of Char
-        end
-
-        # Update cache capacity if MaxHeight changed
-        if @max_height > 0 && @max_height != @cache.capacity
-          @cache = Internal::Memoization::MemoCache(Line, Array(Array(Char))).new(@max_height)
         end
 
         case msg

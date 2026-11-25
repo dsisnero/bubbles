@@ -70,6 +70,15 @@ selection/copy, and the remaining component deltas.
   (83.333, 142.857, 333.333 ms). They now divide the second exactly, and the
   spec compares every built-in's frames and interval (in nanoseconds) against
   upstream's table instead of against itself.
+- **Textarea layout was quadratic in practice.** Once `ansi` was fast, a
+  component benchmark (release build) showed keystrokes in a 100-line textarea
+  at ~150 ms each. Three causes, all fixed: `grapheme_clusters` went through the
+  `textseg` shard per line, `display_width` re-segmented every growing prefix
+  that `wrap` measures, and `update` rebuilt the wrap cache on every message
+  because its capacity was set to `max_height` (Go sizes it to `max_lines`).
+  50 keystrokes: 12 s → 0.11 s at 100 lines, 71 s → 2.3 s at 800 lines;
+  `set_value` at 800 lines 354 ms → 19 ms. Table, list and viewport were
+  measured at the same time and scale linearly.
 - **`ansi` quadratic walk fixed** (`lib_issues/ansi.1.md`, `ansi` commit
   `4840b70` on `fix/linear-grapheme-walk`) — every walker copied and
   re-segmented the rest of the buffer once per cluster, so non-ASCII text was

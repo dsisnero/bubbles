@@ -40,6 +40,33 @@ def normalized_view(str : String) : String
 end
 
 describe Bubbles::Textarea do
+  describe "layout cost" do
+    it "measures printable ASCII one cell per byte" do
+      Bubbles::Textarea.display_width("hello").should eq(5)
+      Bubbles::Textarea.display_width("a\tb").should eq(2)
+      Bubbles::Textarea.display_width("a\u007fb").should eq(2)
+      Bubbles::Textarea.display_width("").should eq(0)
+    end
+
+    it "measures wide and emoji clusters like uniseg" do
+      Bubbles::Textarea.display_width("あいう").should eq(6)
+      Bubbles::Textarea.display_width("e\u0301").should eq(1)
+      Bubbles::Textarea.display_width("👨‍👩‍👧‍👦").should eq(2)
+      Bubbles::Textarea.display_width("a👋b").should eq(4)
+    end
+
+    # The ANSI iterator drops control bytes, so the cluster helper falls back to
+    # the previous splitter when one is present; tabs must survive wrapping.
+    it "keeps control bytes in wrapped lines" do
+      ta = Bubbles::Textarea.new
+      ta.set_width(20)
+
+      Bubbles::Textarea.grapheme_clusters("a\tb").should eq([['a'], ['\t'], ['b']])
+      # `wrap` folds whitespace runs into spaces, but the byte must not vanish.
+      ta.wrap("a\tb".chars, 20).first.join.strip.should eq("a b")
+    end
+  end
+
   describe "cursor style" do
     # Go's DefaultStyles: CursorStyle{Color: lipgloss.Color("7"), Blink: true}
     # with the shape left at tea.CursorBlock.
