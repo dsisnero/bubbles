@@ -1,39 +1,38 @@
-# Lipgloss Issue #1: Track remaining lipgloss-related parity gaps after switching to shard
+# Lipgloss Issue #1: table/viewport parity gaps around lipgloss rendering
 
-## Description
-`bubbles` now uses the external `lib/lipgloss` shard (local shim removed), so the original API-surface blocker for `list` is largely resolved.
+**Issue ID:** lipgloss.1
+**Priority:** High (was) — **Status:** RESOLVED in this repo
+**Component:** `lib/lipgloss`, `src/bubbles/table.cr`, `src/bubbles/viewport.cr`
+**Related to:** table Go-golden parity specs
 
-This file now tracks remaining parity gaps that still show up in Go test behavior where lipgloss rendering interacts with viewport/table output.
+## Status
 
-## Resolved
-- List-related lipgloss API surface is available through `lib/lipgloss`.
-- `src/lipgloss.cr` shim was removed in favor of shard usage.
+Closed. This file started as the blocker for `list` after the local lipgloss
+shim was removed in favour of the shard, then tracked the table/viewport
+rendering gaps that remained. None are left open:
 
-## Remaining gaps for this issue
-- No current blocker remains in `lib/lipgloss` for table parity.
-- The previously observed crash was traced to `Bubbles::Table.with_styles` option application path (host repo), not lipgloss rendering itself.
-- With viewport ANSI clipping fixes and `with_styles` fix in table options, the following now pass:
-  - `TestModel_RenderRow_AnsiWidth`
-  - `TestTableAlignment` (no border + with border)
-  - `TestModel_View` (except upstream-skipped width-less-than-columns case)
+- `lib/lipgloss` exposes everything `list`, `table` and `viewport` call; the
+  `src/lipgloss.cr` shim is gone.
+- `TestModel_RenderRow_AnsiWidth`, `TestTableAlignment` (both border cases) and
+  `TestModel_View` are ported, un-pended and green in `spec/table_spec.cr`,
+  compared byte-for-byte against the upstream `testdata/TestTableAlignment`
+  goldens. The only `TestModel_View` case that is not compared is upstream's own
+  `skip: true` `"Width less than columns"` subtest, which is a pending spec
+  here for the same reason.
+- The crash this issue originally chased was in `Bubbles::Table.with_styles`
+  (host repo), not in lipgloss rendering. Fixed there.
 
-## Impact
-- Go table parity tests remain pending:
-  - `TestModel_RenderRow_AnsiWidth`
-  - `TestTableAlignment`
-  - `TestModel_View`
-- These are parity-sensitive and cannot be safely unpended yet.
-
-## Suggested Fix
-1. Keep `lib/lipgloss` as the only lipgloss implementation.
-2. Fix ANSI-width-safe clipping and selection-render interaction in the table/viewport rendering path.
-3. Unpend table Go-golden tests only after exact fixture match.
+Nothing in this issue needs a change to the shard, so it is kept only as the
+record of what was ruled out. A separate, real lipgloss discrepancy exists in
+`bubbletea.cr` (`shards_issues/lipgloss.1.md`): indexed colours are rendered as
+truecolor under the `TrueColor` profile. That one is invisible under the `NoTTY`
+captures these specs use, which is why table goldens match regardless of it.
 
 ## References
-- `spec/table_spec.cr`
-- `src/bubbles/table.cr`
-- `src/bubbles/viewport.cr`
-- `vendor/bubbles/list/list.go`
-- `vendor/bubbles/list/style.go`
-- `vendor/bubbles/list/defaultitem.go`
-- `vendor/bubbles/table/table_test.go`
+
+- `spec/table_spec.cr` — `TestModel_RenderRow_AnsiWidth`, `TestTableAlignment`,
+  `TestModel_View`
+- `vendor/bubbles/table/testdata/TestTableAlignment/*.golden` — the upstream
+  snapshots the specs compare against byte-for-byte
+- `src/bubbles/table.cr` — `with_styles` option application (the actual bug)
+- `src/bubbles/viewport.cr` — ANSI clipping used by table cells

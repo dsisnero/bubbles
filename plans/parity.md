@@ -15,15 +15,18 @@ selection/copy, and the remaining component deltas.
   v2.2.2 (`0c1a491`). The tag includes the tree bubble, textarea
   selection/copy, all v2.2.2 component deltas, the viewport highlight fix, and
   locally recorded GIFs.
-- **Dependency stack verified:** ultraviolet **1.1.9**, ansi **`4b19c7b`**
+- **Dependency stack verified:** ultraviolet **1.1.11**, ansi **`bd66c99`**
   (the walk fix plus a vendored uax29 grapheme splitter, which drops the
-  `textseg` requirement from this path), colorprofile 0.1.1, lipgloss 2.0.1,
-  harmonica 0.8.0, nucleoc `2c8222`, similar `52cfbb2`, and
+  `textseg` requirement from this path; `1.1.11` is the ultraviolet release the
+  `bubbletea.cr` pin resolves to), colorprofile 0.1.1, lipgloss 2.0.1,
+  harmonica 0.8.0, nucleoc `2c8222`, similar `52cfbb2`, bubbletea 2.0.6, and
   `dsisnero/terminfo` 0.8.2 (the old `docelic/terminfo` repository is gone).
-  `shards install` succeeds from scratch with this stack.
-- **Consumer:** `bubbletea-examples` pins `bubbles: tag: v2.2.2`, records its
-  README GIFs from our Crystal examples (`make gifs`), and has moved to the
-  same stack (ultraviolet 1.1.9, ansi `4b19c7b`). Its suite is green with 8
+  `shards install` succeeds from scratch with this stack and the suite is green
+  on it.
+- **Consumer:** `bubbletea-examples` (under `bubbletea.cr/`) pins
+  `bubbles: tag: v2.2.2`, records its README GIFs from our Crystal examples
+  (`make gifs`), and is on the same ultraviolet/ansi pair (1.1.11, `bd66c99`)
+  with lipgloss 2.0.4. Its suite is green with 8
   pending specs: all five approximation examples landed since the release, and
   what is left is `canvas` (needs the `teatest` dev shard), `chat` and
   `colorprofile` (golden fixtures never generated), and the four documented
@@ -100,6 +103,21 @@ selection/copy, and the remaining component deltas.
   `4b19c7b`, which also drops the `textseg` shard for a vendored uax29
   splitter: 99 KB of katakana now measures in 12-17 ms (was 793 ms), walks in
   31-43 ms (was 4.8 s), and the shard's own suite is 543 examples in 0.4 s.
+  Both fixes are in the current pin (`bd66c99`).
+- **The other four shard write-ups are closed out.** `lib_issues/bubbletea.1.md`
+  asked for Go's multi-rune `Tea::Key.text`; the shard now has Go's key shape,
+  `convert_uv_key` copies the whole text, and textinput inserts every rune of
+  it (no spec feeds a multi-rune key yet, so the coverage is the remaining gap,
+  not the behaviour). `lib_issues/lipgloss.1.md` tracked table/viewport parity
+  gaps around lipgloss; `TestModel_RenderRow_AnsiWidth`,
+  `TestTableAlignment` and `TestModel_View` are ported and green against the
+  upstream goldens, and the crash it chased was `Table.with_styles` here, not
+  the shard. `lipgloss.2.md` (the `blend1d` call shape) and `lipgloss.3.md`
+  (reset code `\e[m`, `RGBAColor` → `Color`) are both fixed in lipgloss 2.0.x —
+  verified against the installed shard. One shard gap remains and is tracked in
+  `bubbletea.cr` instead of duplicated here: an indexed colour renders as
+  truecolor under an active profile. `NoTTY` captures hide it, so no component
+  golden is affected.
 
 **Next up (in order):**
 

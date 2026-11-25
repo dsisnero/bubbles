@@ -52,6 +52,11 @@ ameba --fix
 ameba
 crystal spec
 rumdl fmt docs/ *.md
+
+# Parity gates (ledgers vs the pinned vendor tree)
+bash scripts/check_go_source_parity.sh
+bash scripts/check_go_test_parity.sh
+bash scripts/check_go_port_inventory.sh
 ```
 
 ## External Dependencies
@@ -59,6 +64,10 @@ rumdl fmt docs/ *.md
 - **Go source**: `vendor/bubbles/` (pinned at v2.2.2, commit `0c1a491`)
 - **Bubble Tea**: Crystal port of terminal UI framework
 - **Golden/Teatest**: Testing utilities for terminal output verification
+- **Parity ledgers**: `plans/inventory/` — source, tests and the combined port
+  inventory; each file carries a `# baseline=` header naming its upstream commit
+- **Shard issues**: `lib_issues/` — write-ups for fixes that live in a
+  dependency shard rather than here
 
 ## Debugging
 
