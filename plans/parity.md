@@ -63,19 +63,18 @@ selection/copy, and the remaining component deltas.
   (83.333, 142.857, 333.333 ms). They now divide the second exactly, and the
   spec compares every built-in's frames and interval (in nanoseconds) against
   upstream's table instead of against itself.
-- **New bug: `lib_issues/ansi.1.md`** — `Ansi.string_width` re-segments the
-  remaining suffix for every cluster, so it is quadratic (8 KB of ASCII takes
-  ~50 s; `string_width_wc` takes 6 ms). It shows up as ~0.5 s loads in
-  `Viewport#set_content` and ~3 s repaints with `soft_wrap`, and it is why the
-  new golden specs cost tens of seconds. The fix belongs in `ansi`; the write-up
-  lists all eight call sites (`width`, `truncate`, `wrap`, `parser_decode`) and
-  a single-pass remedy.
+- **`ansi` quadratic walk fixed** (`lib_issues/ansi.1.md`, `ansi` commit
+  `4840b70` on `fix/linear-grapheme-walk`) — every walker copied and
+  re-segmented the rest of the buffer once per cluster, so non-ASCII text was
+  quadratic (the pinned build took ~50 s for 8 KB in the worst case, 4.8 s to
+  walk 99 KB of katakana). The shard now segments a bounded chunk once and
+  hands out every cluster the window can vouch for. With the patch in
+  `lib/ansi`, `TestSizing` drops from tens of seconds to milliseconds and the
+  whole `bubbles` suite runs in ~2 s instead of ~30 s. **`bubbles` still pins
+  `4625557`**: bump `shard.yml`/`shard.lock` once the branch lands on `main`.
 
 **Next up (in order):**
 
-0. **Fix `ansi` and drop the spec cost** — once `ansi.1` lands, `TestSizing`
-   goes from tens of seconds back to milliseconds; no `bubbles` source change
-   needed.
 1. **Close the remaining example parity work** in `bubbletea.cr`: port the five
    approximation examples (`clickable`, `doom_fire`, `list_fancy`,
    `split_editors`, `tui_daemon_combo`) and the documented pending specs. Start
@@ -93,8 +92,8 @@ selection/copy, and the remaining component deltas.
 
 - **Upstream:** `charmbracelet/bubbles` v2.2.2 at `0c1a491` (`vendor/bubbles`).
 - **Last commit:** `89b41c8` (release assets); tag `v2.2.2`.
-- **Gates:** `crystal spec` 355 / 0 failures / 4 pending (~1 min wall time until
-  `lib_issues/ansi.1.md` is fixed); `ameba` 0 findings;
+- **Gates:** `crystal spec` 355 / 0 failures / 4 pending (~2 s, ~30 s on the
+  pinned `ansi`); `ameba` 0 findings;
   `crystal tool format --check` clean; source parity 532; test parity 206;
   port inventory 532 source / 804 total rows; `shards install` and `check`
   clean.
