@@ -17,18 +17,21 @@ module Bubbles
       end
     end
 
-    Line      = Spinner.new(["|", "/", "-", "\\"], 100.milliseconds)
-    Dot       = Spinner.new(["⣾ ", "⣽ ", "⣻ ", "⢿ ", "⡿ ", "⣟ ", "⣯ ", "⣷ "], 100.milliseconds)
-    MiniDot   = Spinner.new(["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"], 83.milliseconds)
-    Jump      = Spinner.new(["⢄", "⢂", "⢁", "⡁", "⡈", "⡐", "⡠"], 100.milliseconds)
-    Pulse     = Spinner.new(["█", "▓", "▒", "░"], 125.milliseconds)
-    Points    = Spinner.new(["∙∙∙", "●∙∙", "∙●∙", "∙∙●"], 142.milliseconds)
-    Globe     = Spinner.new(["🌍", "🌎", "🌏"], 250.milliseconds)
-    Moon      = Spinner.new(["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"], 125.milliseconds)
-    Monkey    = Spinner.new(["🙈", "🙉", "🙊"], 333.milliseconds)
-    Meter     = Spinner.new(["▱▱▱", "▰▱▱", "▰▰▱", "▰▰▰", "▰▰▱", "▰▱▱", "▱▱▱"], 142.milliseconds)
-    Hamburger = Spinner.new(["☱", "☲", "☴", "☲"], 333.milliseconds)
-    Ellipsis  = Spinner.new(["", ".", "..", "..."], 333.milliseconds)
+    # Frame intervals are Go's `time.Second / N`, which truncates to whole
+    # nanoseconds. Keep the division here: `83.milliseconds` would tick 333µs
+    # fast and drift away from upstream's animation timing.
+    Line      = Spinner.new(["|", "/", "-", "\\"], 1.second / 10)
+    Dot       = Spinner.new(["⣾ ", "⣽ ", "⣻ ", "⢿ ", "⡿ ", "⣟ ", "⣯ ", "⣷ "], 1.second / 10)
+    MiniDot   = Spinner.new(["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"], 1.second / 12)
+    Jump      = Spinner.new(["⢄", "⢂", "⢁", "⡁", "⡈", "⡐", "⡠"], 1.second / 10)
+    Pulse     = Spinner.new(["█", "▓", "▒", "░"], 1.second / 8)
+    Points    = Spinner.new(["∙∙∙", "●∙∙", "∙●∙", "∙∙●"], 1.second / 7)
+    Globe     = Spinner.new(["🌍", "🌎", "🌏"], 1.second / 4)
+    Moon      = Spinner.new(["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"], 1.second / 8)
+    Monkey    = Spinner.new(["🙈", "🙉", "🙊"], 1.second / 3)
+    Meter     = Spinner.new(["▱▱▱", "▰▱▱", "▰▰▱", "▰▰▰", "▰▰▱", "▰▱▱", "▱▱▱"], 1.second / 7)
+    Hamburger = Spinner.new(["☱", "☲", "☴", "☲"], 1.second / 3)
+    Ellipsis  = Spinner.new(["", ".", "..", "..."], 1.second / 3)
 
     class TickMsg
       include Tea::Msg

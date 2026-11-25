@@ -13,6 +13,10 @@ Changes are grouped by release date and category. Only user-facing changes are i
   returns `PasteErrMsg` when the read fails, as upstream does.
 
 ### Changed
+- **Spinner frame intervals** — the built-in spinners derive their interval with
+  `time.Second / N` upstream (83.333 ms for `MiniDot`, 142.857 for
+  `Points`/`Meter`, 333.333 for `Monkey`/`Hamburger`/`Ellipsis`); the port had
+  rounded them to whole milliseconds, so those spinners animated slightly fast.
 - **Textarea cursor styles** — `CursorStyle#shape` is a `Tea::CursorStyle`
   (`Block`/`Underline`/`Bar`) instead of a string, and `#color` is a
   `Lipgloss::Color | Lipgloss::NoColor` (strings are still accepted by the

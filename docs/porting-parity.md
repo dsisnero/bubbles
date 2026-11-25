@@ -27,7 +27,7 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | `textinput/` | `src/bubbles/textinput.cr` | ✅ Ported | 32 | v2.2.2 delta |
 | `textarea/` | `src/bubbles/textarea.cr` | ✅ Ported | 109 | v2.2.2 selection/copy + 6 bug fixes |
 | `list/` | `src/bubbles/list.cr` | ✅ Ported | 9 | v2.2.2 delta |
-| `spinner/` | `src/bubbles/spinner.cr` | ✅ Ported | 2 | v2.1.1 |
+| `spinner/` | `src/bubbles/spinner.cr` | ✅ Ported | 3 | v2.1.1 — exact `time.Second / N` frame intervals |
 | `progress/` | `src/bubbles/progress.cr` | ✅ Ported | 4 | v2.2.2 delta |
 | `viewport/` | `src/bubbles/viewport.cr` | ✅ Ported | 39 | v2.2.2 delta + 3 bug fixes; upstream goldens match |
 | `filepicker/` | `src/bubbles/filepicker.cr` | ✅ Ported | 13 | v2.2.2 delta |
@@ -57,10 +57,10 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | stopwatch | 0 | 14 | ✅ No Go tests, Crystal coverage |
 | timer | — | 20 | ✅ Covered in spec |
 | progress | — | 4 | ✅ Covered in spec |
-| spinner | 1 | 2 | ✅ Ported |
+| spinner | 1 | 3 | ✅ Ported |
 | tree | 8 | 10 | ✅ Ported (new in v2.2.2) |
 
-**Total: 351 examples, 0 failures, 4 pending** (pending = skipped in upstream
+**Total: 352 examples, 0 failures, 4 pending** (pending = skipped in upstream
 Go)
 
 ## Known Deviations
