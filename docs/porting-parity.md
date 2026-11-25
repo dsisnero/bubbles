@@ -27,9 +27,9 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | `textinput/` | `src/bubbles/textinput.cr` | ✅ Ported | 32 | v2.2.2 delta |
 | `textarea/` | `src/bubbles/textarea.cr` | ✅ Ported | 109 | v2.2.2 selection/copy + 6 bug fixes |
 | `list/` | `src/bubbles/list.cr` | ✅ Ported | 9 | v2.2.2 delta |
-| `spinner/` | `src/bubbles/spinner.cr` | ✅ Ported | — | v2.1.1 |
+| `spinner/` | `src/bubbles/spinner.cr` | ✅ Ported | 2 | v2.1.1 |
 | `progress/` | `src/bubbles/progress.cr` | ✅ Ported | 4 | v2.2.2 delta |
-| `viewport/` | `src/bubbles/viewport.cr` | ✅ Ported | 28 | v2.2.2 delta + 3 bug fixes |
+| `viewport/` | `src/bubbles/viewport.cr` | ✅ Ported | 39 | v2.2.2 delta + 3 bug fixes; upstream goldens match |
 | `filepicker/` | `src/bubbles/filepicker.cr` | ✅ Ported | 13 | v2.2.2 delta |
 | `help/` | `src/bubbles/help.cr` | ✅ Ported | 4 | v2.2.2 delta — golden files shared with Go |
 | `cursor/` | `src/bubbles/cursor.cr` | ✅ Ported | 25 | v2.1.1 |
@@ -45,7 +45,7 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | Component | Go Tests | Crystal Tests | Status |
 |-----------|----------|---------------|--------|
 | textarea | 30 | 109 | ✅ All ported + strengthened |
-| viewport | ~30 | 28 | ✅ All ported |
+| viewport | 13 | 39 | ✅ All ported — every subtest + 14 upstream goldens |
 | textinput | 4 | 32 | ✅ All ported + extra coverage |
 | table | 33 | 34 | ✅ All ported (golden files shared) |
 | list | 5 | 9 | ✅ All ported |
@@ -57,10 +57,10 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | stopwatch | 0 | 14 | ✅ No Go tests, Crystal coverage |
 | timer | — | 20 | ✅ Covered in spec |
 | progress | — | 4 | ✅ Covered in spec |
-| spinner | — | — | ⚠️ No spec yet |
+| spinner | 1 | 2 | ✅ Ported |
 | tree | 8 | 10 | ✅ Ported (new in v2.2.2) |
 
-**Total: 335 examples, 0 failures, 4 pending** (pending = skipped in upstream
+**Total: 351 examples, 0 failures, 4 pending** (pending = skipped in upstream
 Go)
 
 ## Known Deviations

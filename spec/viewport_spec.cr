@@ -18,40 +18,97 @@ Precept Thirteen: 'Never Be Afraid'. Fear can only hold you back. Facing your fe
 Precept Fourteen: 'Respect Your Superiors'. If someone is your superior in strength or intellect or both, you need to show them your respect. Don't ignore them or laugh at them.
 Precept Fifteen: 'One Foe, One Blow'. You should only use a single blow to defeat an enemy. Any more is a waste. Also, by counting your blows as you fight, you'll know how many foes you've defeated."
 
+# Go's viewport tests live in the same package and read unexported state
+# (`visibleLines`, `lines`, `longestLineWidth`, `xOffset`, `initialized`).
+# Crystal specs are external, so these accessors mirror those reads instead of
+# widening the model's public API.
+class Bubbles::Viewport::Model
+  def parity_visible_lines : Array(String)
+    visible_lines
+  end
+
+  def parity_lines=(lines : Array(String))
+    @lines = lines
+  end
+
+  def parity_longest_line_width=(width : Int32)
+    @longest_line_width = width
+  end
+
+  def parity_x_offset=(x : Int32)
+    @x_offset = x
+  end
+
+  def parity_initialized? : Bool
+    @initialized
+  end
+end
+
+# Mirrors Go's `regexp.Regexp.FindAllStringIndex`, which reports byte offsets.
+private def byte_matches(content : String, pattern : Regex) : Array(Array(Int32))
+  matches = [] of Array(Int32)
+  content.scan(pattern) do |md|
+    matches << [content[0...md.begin(0)].bytesize, content[0...md.end(0)].bytesize]
+  end
+  matches
+end
+
+# Mirrors Go's `testHighlights`: the parsed highlights must match exactly, and
+# for single-line patterns the text under each range must still match.
+private def test_highlights(content : String, pattern : Regex, expected : Array(Bubbles::Viewport::HighlightInfo))
+  vt = Bubbles::Viewport.new(Bubbles::Viewport.with_height(100), Bubbles::Viewport.with_width(100))
+  vt.set_content(content)
+  vt.set_highlights(byte_matches(content, pattern))
+  vt.highlights.should eq(expected)
+
+  return if pattern.source.includes?('\n')
+
+  expected.each do |hi|
+    hi.lines.each do |line, hl|
+      Ansi.cut(vt.content.lines[line], hl[0], hl[1]).should match(pattern)
+    end
+  end
+end
+
+private def viewport_golden(name : String) : String
+  File.read(File.expand_path("../vendor/bubbles/viewport/testdata/TestSizing/#{name}.golden", __DIR__))
+end
+
 describe Bubbles::Viewport do
   # Go: TestNew/default values on create by New
   it "TestNew" do
     m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
-    m.height.should eq(10)
-    m.width.should eq(10)
-    m.mouse_wheel_enabled?.should be_true
+    m.parity_initialized?.should be_true
+    m.horizontal_step.should eq(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
     m.mouse_wheel_delta.should eq(3)
+    m.mouse_wheel_enabled?.should be_true
   end
 
   # Go: TestSetInitialValues/default horizontalStep
   it "TestSetInitialValues" do
-    m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
-    m.mouse_wheel_delta.should eq(3)
-    m.mouse_wheel_enabled?.should be_true
+    # Go starts from a zero `Model{}` and calls `setInitialValues`; `New` runs
+    # that same initialization, so a fresh model is the equivalent here.
+    Bubbles::Viewport::Model.new.horizontal_step.should eq(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
   end
 
-  # Go: TestSetHorizontalStep (change default + no negative)
+  # Go: TestSetHorizontalStep
   describe "TestSetHorizontalStep" do
     it "change default" do
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
-      new_step = 8
-      m.set_horizontal_step(new_step)
-      m.horizontal_step.should eq(new_step)
+      m.horizontal_step.should eq(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
+      m.set_horizontal_step(8)
+      m.horizontal_step.should eq(8)
     end
 
     it "no negative" do
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
+      m.horizontal_step.should eq(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
       m.set_horizontal_step(-1)
       m.horizontal_step.should eq(0)
     end
   end
 
-  # Go: TestMoveLeft (zero position + move)
+  # Go: TestMoveLeft
   describe "TestMoveLeft" do
     it "zero position" do
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
@@ -62,66 +119,142 @@ describe Bubbles::Viewport do
 
     it "move" do
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
-      # set longest_line_width to allow horizontal scrolling
-      m.set_content("some long content that exceeds width")
+      # Go pokes `longestLineWidth` directly so the offset is reachable.
+      m.parity_longest_line_width = 100
       m.x_offset.should eq(0)
-      initial = Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP * 2
-      m.set_x_offset(initial)
-      m.scroll_left(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
-      new_indent = Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP
-      m.x_offset.should eq(new_indent)
+      m.parity_x_offset = Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP * 2
+      m.scroll_left(m.horizontal_step)
+      m.x_offset.should eq(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
     end
   end
 
   # Go: TestMoveRight
   it "TestMoveRight" do
-    m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(2), Bubbles::Viewport.with_width(10))
+    m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
     m.set_content("Some line that is longer than width")
-    m.scroll_right(6)
-    m.x_offset.should eq(6)
+    m.x_offset.should eq(0)
+    m.scroll_right(m.horizontal_step)
+    m.x_offset.should eq(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP)
   end
 
   # Go: TestResetIndent
   it "TestResetIndent" do
-    m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(2), Bubbles::Viewport.with_width(10))
-    m.set_content("Some line that is longer than width")
-    m.set_x_offset(500)
-    m.x_offset.should be >= 0
+    m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
+    m.parity_x_offset = 500
     m.set_x_offset(0)
     m.x_offset.should eq(0)
   end
 
   # Go: TestVisibleLines
   describe "TestVisibleLines" do
+    default_list = TEXT_CONTENT_LIST.split('\n')
+
     it "empty list" do
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
-      m.visible_line_count.should eq(0)
+      m.parity_visible_lines.should be_empty
+    end
+
+    it "empty list: with indent" do
+      m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(10), Bubbles::Viewport.with_width(10))
+      list = m.parity_visible_lines
+      m.parity_x_offset = 5
+      list.should be_empty
     end
 
     it "list" do
-      default_list = TEXT_CONTENT_LIST.split('\n')
       number_of_lines = 10
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(number_of_lines), Bubbles::Viewport.with_width(10))
-      m.set_content(TEXT_CONTENT_LIST)
-      m.visible_line_count.should eq(number_of_lines)
+      m.set_content(default_list.join('\n'))
+
+      list = m.parity_visible_lines
+      list.size.should eq(number_of_lines)
+
+      last_item_idx = number_of_lines - 1
+      # Lines are trimmed when they do not fit the viewport width.
+      list[last_item_idx].should eq(default_list[last_item_idx].byte_slice(0, m.width))
     end
 
-    it "list with y offset" do
+    it "list: with y offset" do
       number_of_lines = 10
       m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(number_of_lines), Bubbles::Viewport.with_width(10))
-      m.set_content(TEXT_CONTENT_LIST)
+      m.set_content(default_list.join('\n'))
       m.set_y_offset(5)
-      m.visible_line_count.should eq(number_of_lines)
+
+      list = m.parity_visible_lines
+      list.size.should eq(number_of_lines)
+      list[0].should_not eq(default_list[0])
+
+      last_item_idx = number_of_lines - 1
+      list[last_item_idx].should eq(default_list[m.y_offset + last_item_idx].byte_slice(0, m.width))
+    end
+
+    it "list: with y offset: horizontal scroll" do
+      number_of_lines = 10
+      m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(number_of_lines), Bubbles::Viewport.with_width(10))
+      m.parity_lines = default_list
+      m.set_y_offset(7)
+
+      list = m.parity_visible_lines
+      list.size.should eq(number_of_lines)
+      list[number_of_lines - 1].should eq(default_list.last)
+      list[0].starts_with?("Precept").should be_true
+
+      percept_prefix = "Precept"
+      m.scroll_right(m.horizontal_step)
+      list = m.parity_visible_lines
+      list[0].starts_with?(percept_prefix[m.x_offset..]).should be_true
+      list[number_of_lines - 1].should eq(default_list.last)
+
+      m.scroll_left(m.horizontal_step)
+      list = m.parity_visible_lines
+      list[0].starts_with?(percept_prefix).should be_true
+      list[number_of_lines - 1].should eq(default_list.last)
+    end
+
+    it "list: with 2 cells symbols: horizontal scroll" do
+      horizontal_step = 5
+      init_list = [
+        "あいうえお",
+        "Aあいうえお",
+        "あいうえお",
+        "Aあいうえお",
+      ]
+      number_of_lines = init_list.size
+
+      m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(number_of_lines), Bubbles::Viewport.with_width(20))
+      m.parity_lines = init_list
+      # Go's dirty hack: not checking right overscroll for this case.
+      m.parity_longest_line_width = 30
+
+      list = m.parity_visible_lines
+      list.size.should eq(number_of_lines)
+      list[number_of_lines - 1].should eq(init_list.last)
+
+      m.scroll_right(horizontal_step)
+      list = m.parity_visible_lines
+      list.each { |line| line.should eq("うえお") }
+
+      m.scroll_left(horizontal_step)
+      list = m.parity_visible_lines
+      list.each_with_index { |line, i| line.should eq(init_list[i]) }
+
+      # Scrolling left again from indent 0 changes nothing.
+      m.parity_x_offset = 0
+      m.scroll_left(horizontal_step)
+      list = m.parity_visible_lines
+      list.each_with_index { |line, i| line.should eq(init_list[i]) }
     end
   end
 
-  # Go: TestRightOverscroll
+  # Go: TestRightOverscroll/prevent right overscroll
   it "TestRightOverscroll" do
     content = "Content is short"
     m = Bubbles::Viewport.new(Bubbles::Viewport.with_height(5), Bubbles::Viewport.with_width(content.size + 1))
     m.set_content(content)
-    10.times { m.scroll_right(Bubbles::Viewport::DEFAULT_HORIZONTAL_STEP) }
-    m.x_offset.should be >= 0
+
+    10.times { m.scroll_right(m.horizontal_step) }
+
+    m.parity_visible_lines[0].should eq(content)
   end
 
   # Go: TestMatchesToHighlights
@@ -129,52 +262,115 @@ describe Bubbles::Viewport do
     content = "hello\nworld\n\nwith empty rows\n\nwide chars: あいうえおafter\n\n爱开源 • Charm does open source\n\nCharm热爱开源 • Charm loves open source\n"
 
     it "first" do
-      vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(100), Bubbles::Viewport.with_height(100))
-      vt.set_content(content)
-      matches = [[0, 5]] # "hello" byte range
-      vt.set_highlights(matches)
+      test_highlights(content, /hello/, [
+        Bubbles::Viewport::HighlightInfo.new(0, 0, {0 => {0, 5}}),
+      ])
     end
 
     it "multiple" do
-      vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(100), Bubbles::Viewport.with_height(100))
-      vt.set_content(content)
-      # "l" matches at positions: line0:2, line0:3, line1:3, line9:22
-      matches = [[2, 3], [3, 4], [7, 8], [136, 137]]
-      vt.set_highlights(matches)
+      test_highlights(content, /l/, [
+        Bubbles::Viewport::HighlightInfo.new(0, 0, {0 => {2, 3}}),
+        Bubbles::Viewport::HighlightInfo.new(0, 0, {0 => {3, 4}}),
+        Bubbles::Viewport::HighlightInfo.new(1, 1, {1 => {3, 4}}),
+        Bubbles::Viewport::HighlightInfo.new(9, 9, {9 => {22, 23}}),
+      ])
     end
 
-    it "wide characters" do
-      vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(100), Bubbles::Viewport.with_height(100))
-      vt.set_content(content)
-      # "after" in line 5
-      matches = [[58, 63]]
-      vt.set_highlights(matches)
+    it "span lines" do
+      test_highlights(content, Regex.new("lo\nwo"), [
+        Bubbles::Viewport::HighlightInfo.new(0, 1, {0 => {3, 6}, 1 => {0, 2}}),
+      ])
     end
 
-    it "highlights navigation" do
-      vt = Bubbles::Viewport.new(Bubbles::Viewport.with_height(3), Bubbles::Viewport.with_width(10))
-      vt.set_content("a\nb\nc\nd")
-      vt.set_highlights([[1, 2], [3, 4]])
-      vt.highlight_next
-      vt.y_offset.should be >= 0
-      vt.highlight_previous
-      vt.y_offset.should be >= 0
-      vt.clear_highlights
+    it "ends with newline" do
+      test_highlights(content, Regex.new("lo\n"), [
+        Bubbles::Viewport::HighlightInfo.new(0, 0, {0 => {3, 6}}),
+      ])
+    end
+
+    it "empty lines in the text" do
+      test_highlights(content, /ith/, [
+        Bubbles::Viewport::HighlightInfo.new(3, 3, {3 => {1, 4}}),
+      ])
+    end
+
+    it "empty lines in the text match start of new line" do
+      test_highlights(content, /with/, [
+        Bubbles::Viewport::HighlightInfo.new(3, 3, {3 => {0, 4}}),
+      ])
+    end
+
+    it "wide characteres" do
+      test_highlights(content, /after/, [
+        Bubbles::Viewport::HighlightInfo.new(5, 5, {5 => {22, 27}}),
+      ])
+    end
+
+    it "wide 2" do
+      test_highlights(content, /Charm/, [
+        Bubbles::Viewport::HighlightInfo.new(7, 7, {7 => {9, 14}}),
+        Bubbles::Viewport::HighlightInfo.new(9, 9, {9 => {0, 5}}),
+        Bubbles::Viewport::HighlightInfo.new(9, 9, {9 => {16, 21}}),
+      ])
     end
   end
 
-  # Go: TestSizing (golden + edge cases)
+  # Go: TestMatchesToHighlights_ANSI
+  describe "TestMatchesToHighlights_ANSI" do
+    it "ansi prefix on single line" do
+      content = "\e[31mX\e[0m padding needle padding\n"
+      test_highlights(content, /needle/, [
+        Bubbles::Viewport::HighlightInfo.new(0, 0, {0 => {10, 16}}),
+      ])
+    end
+
+    it "ansi styled words across lines" do
+      content = "\e[1mfirst\e[0m line with \e[32mneedle\e[0m\nsecond \e[34mneedle\e[0m here\n"
+      test_highlights(content, /needle/, [
+        Bubbles::Viewport::HighlightInfo.new(0, 0, {0 => {16, 22}}),
+        Bubbles::Viewport::HighlightInfo.new(1, 1, {1 => {7, 13}}),
+      ])
+    end
+
+    it "ansi escapes before match on multiline" do
+      content = "a\e[32mb\e[0mc\nneed\nle here\n"
+      test_highlights(content, Regex.new("need\nle"), [
+        Bubbles::Viewport::HighlightInfo.new(1, 2, {1 => {0, 5}, 2 => {0, 2}}),
+      ])
+    end
+
+    it "reproducer from issue 1049" do
+      ["padding padding padding needle padding padding\n",
+       "\e[31mX\e[0m padding padding padding needle padding padding\n"].each do |content|
+        idx = content.index("needle").not_nil!
+        start = content[0...idx].bytesize
+        vp = Bubbles::Viewport.new(Bubbles::Viewport.with_width(60), Bubbles::Viewport.with_height(3))
+        vp.highlight_style = Lipgloss::Style.new.reverse(true)
+        vp.selected_highlight_style = Lipgloss::Style.new.reverse(true)
+        vp.set_content(content)
+        vp.set_highlights([[start, start + "needle".bytesize]])
+
+        vp.highlights.size.should eq(1)
+        hl = vp.highlights[0].lines[0]
+        Ansi.strip(Ansi.cut(vp.content.lines[0], hl[0], hl[1])).should eq("needle")
+      end
+    end
+  end
+
+  # Go: TestSizing — every snapshot is compared with the golden upstream ships.
   describe "TestSizing" do
+    lines = TEXT_CONTENT_LIST.split('\n')
+
     it "view-40x100percent" do
-      lines = TEXT_CONTENT_LIST.split('\n')
       width = 40
-      height = lines.size + 2
+      height = lines.size + 2 # +2 for border.
       vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(width), Bubbles::Viewport.with_height(height))
       vt.style = vt.style.border(Lipgloss.rounded_border)
       vt.set_content(TEXT_CONTENT_LIST)
+
       view = vt.view
-      rendered = Ansi.strip(view).lines
-      rendered.size.should eq(height)
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-40x100percent"))
     end
 
     it "view-50x15-softwrap" do
@@ -184,16 +380,77 @@ describe Bubbles::Viewport do
       vt.soft_wrap = true
       vt.style = vt.style.border(Lipgloss.rounded_border)
       vt.set_content(TEXT_CONTENT_LIST)
+
       view = vt.view
-      rendered = Ansi.strip(view).lines
-      rendered.size.should eq(height)
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-50x15-softwrap-at-top"))
+
+      vt.scroll_down(1)
+      vt.view.should eq(viewport_golden("view-50x15-softwrap-scrolled-plus-1"))
+
+      vt.scroll_down(1)
+      vt.view.should eq(viewport_golden("view-50x15-softwrap-scrolled-plus-2"))
+
+      vt.goto_bottom
+      vt.view.should eq(viewport_golden("view-50x15-softwrap-at-bottom"))
+    end
+
+    it "view-50x15-softwrap-gutter" do
+      width = 50
+      height = 15
+      vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(width), Bubbles::Viewport.with_height(height))
+      vt.soft_wrap = true
+      vt.style = vt.style.border(Lipgloss.rounded_border)
+      vt.left_gutter_func = ->(_ctx : Bubbles::Viewport::GutterContext) { "  " }
+      vt.set_content(TEXT_CONTENT_LIST)
+
+      view = vt.view
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-50x15-softwrap-gutter-at-top"))
+
+      vt.scroll_down(1)
+      view = vt.view
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-50x15-softwrap-gutter-scrolled-plus-1"))
+
+      vt.scroll_down(1)
+      view = vt.view
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-50x15-softwrap-gutter-scrolled-plus-2"))
+
+      vt.goto_bottom
+      view = vt.view
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-50x15-softwrap-gutter-at-bottom"))
+    end
+
+    it "view-40x1-softwrap" do
+      width = 40 + 2 # +2 for border.
+      height = 1 + 2 # +2 for border.
+      vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(width), Bubbles::Viewport.with_height(height))
+      vt.soft_wrap = true
+      vt.style = vt.style.border(Lipgloss.rounded_border)
+      vt.set_content(TEXT_CONTENT_LIST)
+
+      view = vt.view
+      Lipgloss.size(view).should eq({width, height})
+      view.should eq(viewport_golden("view-40x1-softwrap"))
+
+      vt.scroll_down(1)
+      vt.view.should eq(viewport_golden("view-40x1-softwrap-scrolled-plus-1"))
+
+      vt.scroll_down(1)
+      vt.view.should eq(viewport_golden("view-40x1-softwrap-scrolled-plus-2"))
+
+      vt.goto_bottom
+      vt.view.should eq(viewport_golden("view-40x1-softwrap-at-bottom"))
     end
 
     it "view-50x15-content-lines" do
       content = ["57 Precepts of narcissistic comedy character Zote from an\nawesome \"Hollow knight\" game"]
       vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(50), Bubbles::Viewport.with_height(15))
       vt.set_content_lines(content)
-      vt.view.should_not be_empty
+      vt.view.should eq(viewport_golden("view-50x15-content-lines"))
     end
 
     it "view-0x0" do
@@ -212,84 +469,6 @@ describe Bubbles::Viewport do
       vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(0), Bubbles::Viewport.with_height(1))
       vt.set_content(TEXT_CONTENT_LIST)
       vt.view.should eq("")
-    end
-  end
-
-  # Go: TestSizing with gutter
-  it "TestSizing with gutter" do
-    width = 50
-    height = 15
-    vt = Bubbles::Viewport.new(Bubbles::Viewport.with_width(width), Bubbles::Viewport.with_height(height))
-    vt.soft_wrap = true
-    vt.style = vt.style.border(Lipgloss.rounded_border)
-    vt.left_gutter_func = ->(ctx : Bubbles::Viewport::GutterContext) { "  " }
-    vt.set_content(TEXT_CONTENT_LIST)
-    view = vt.view
-    rendered = Ansi.strip(view).lines
-    rendered.size.should eq(height)
-  end
-
-  # Go: TestMatchesToHighlights_ANSI
-  it "parses matches in ANSI-styled content" do
-    cases = [
-      {
-        "\e[31mX\e[0m padding needle padding\n",
-        ["needle"],
-        {0 => {10, 16}},
-        0,
-      },
-      {
-        "\e[1mfirst\e[0m line with \e[32mneedle\e[0m\nsecond \e[34mneedle\e[0m here\n",
-        ["needle", "needle"],
-        {0 => {16, 22}},
-        0,
-      },
-      {
-        "a\e[32mb\e[0mc\nneed\nle here\n",
-        ["need\nle"],
-        {1 => {0, 5}, 2 => {0, 2}},
-        1,
-      },
-    ]
-
-    cases.each do |content, needles, expected_lines, expected_start|
-      matches = [] of Array(Int32)
-      offset = 0
-      needles.each do |needle|
-        idx = content.index(needle, offset).not_nil!
-        byte_idx = content[0...idx].bytesize
-        matches << [byte_idx, byte_idx + needle.bytesize]
-        offset = idx + needle.size
-      end
-
-      highlights = Bubbles::Viewport.parse_matches(content, matches)
-      highlights.size.should eq(needles.size)
-      highlights.each_with_index do |hl, i|
-        hl.line_start.should eq(expected_start + i)
-        end_offset = i == 0 && expected_lines.size > 1 ? expected_lines.keys.max - expected_lines.keys.min : 0
-        hl.line_end.should eq(expected_start + i + end_offset)
-        if i == 0
-          hl.lines.should eq(expected_lines)
-        end
-      end
-    end
-
-    ["padding padding padding needle padding padding\n",
-     "\e[31mX\e[0m padding padding padding needle padding padding\n"].each do |content|
-      idx = content.index("needle").not_nil!
-      byte_idx = content[0...idx].bytesize
-      vp = Bubbles::Viewport.new(
-        Bubbles::Viewport.with_width(60),
-        Bubbles::Viewport.with_height(3)
-      )
-      vp.highlight_style = Lipgloss::Style.new.reverse(true)
-      vp.selected_highlight_style = Lipgloss::Style.new.reverse(true)
-      vp.set_content(content)
-      vp.set_highlights([[byte_idx, byte_idx + "needle".bytesize]])
-
-      vp.highlights.size.should eq(1)
-      hl = vp.highlights[0].lines[0]
-      Ansi.strip(Ansi.cut(vp.content.lines[0], hl[0], hl[1])).should eq("needle")
     end
   end
 

@@ -3,7 +3,7 @@
 - Upstream: [charmbracelet/bubbles](https://github.com/charmbracelet/bubbles) at
   `v2.2.2`
 - Pinned: `vendor/bubbles/` at `0c1a491` (v2.2.2)
-- Status: `340 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
+- Status: `351 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
 
 **Vendor delta:** `v2.1.1 -> v2.2.2` is planned in
 [vendor-v2.2.2.md](vendor-v2.2.2.md) — the new `tree` bubble, textarea
@@ -34,9 +34,30 @@ selection/copy, and the remaining component deltas.
   instead of strings, matching Go's `tea.CursorShape`/`lipgloss.TerminalColor`.
   Both are covered by specs (`spec/textarea_spec.cr`,
   `spec/textarea_v222_spec.cr`).
+- **Viewport tests now match upstream**, not just their names. The spec was the
+  weakest in the suite (362 lines against upstream's 926): `TestVisibleLines`
+  covered 3 of 6 cases without checking line text, `TestRightOverscroll` only
+  asserted `x_offset >= 0`, the three `TestMatchesToHighlights` examples had no
+  assertions at all, and `TestSizing` checked line counts instead of the
+  snapshots. All of it is ported: exact visible-line text, Go's
+  `longestLineWidth`/`xOffset` test pokes, structured `HighlightInfo`
+  comparisons for every highlight case (including the ANSI ones), and all 14
+  upstream `testdata/TestSizing/*.golden` snapshots compared byte-for-byte. The
+  model's unexported state is reached through a spec-local reopen
+  (`parity_visible_lines`, `parity_lines=`, …), so the public API is unchanged.
+- **New bug: `lib_issues/ansi.1.md`** — `Ansi.string_width` re-segments the
+  remaining suffix for every cluster, so it is quadratic (8 KB of ASCII takes
+  ~50 s; `string_width_wc` takes 6 ms). It shows up as ~0.5 s loads in
+  `Viewport#set_content` and ~3 s repaints with `soft_wrap`, and it is why the
+  new golden specs cost tens of seconds. The fix belongs in `ansi`; the write-up
+  lists all eight call sites (`width`, `truncate`, `wrap`, `parser_decode`) and
+  a single-pass remedy.
 
 **Next up (in order):**
 
+0. **Fix `ansi` and drop the spec cost** — once `ansi.1` lands, `TestSizing`
+   goes from tens of seconds back to milliseconds; no `bubbles` source change
+   needed.
 1. **Close the remaining example parity work** in `bubbletea.cr`: port the five
    approximation examples (`clickable`, `doom_fire`, `list_fancy`,
    `split_editors`, `tui_daemon_combo`) and the documented pending specs. Start
@@ -54,7 +75,8 @@ selection/copy, and the remaining component deltas.
 
 - **Upstream:** `charmbracelet/bubbles` v2.2.2 at `0c1a491` (`vendor/bubbles`).
 - **Last commit:** `89b41c8` (release assets); tag `v2.2.2`.
-- **Gates:** `crystal spec` 340 / 0 failures / 4 pending; `ameba` 0 findings;
+- **Gates:** `crystal spec` 351 / 0 failures / 4 pending (~2 min wall time until
+  `lib_issues/ansi.1.md` is fixed); `ameba` 0 findings;
   `crystal tool format --check` clean; source parity 532; test parity 206;
   port inventory 532 source / 804 total rows; `shards install` and `check`
   clean.
