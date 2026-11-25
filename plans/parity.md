@@ -3,7 +3,7 @@
 - Upstream: [charmbracelet/bubbles](https://github.com/charmbracelet/bubbles) at
   `v2.2.2`
 - Pinned: `vendor/bubbles/` at `0c1a491` (v2.2.2)
-- Status: `353 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
+- Status: `355 examples, 0 failures, 0 errors, 4 pending` — released as v2.2.2
 
 **Vendor delta:** `v2.1.1 -> v2.2.2` is planned in
 [vendor-v2.2.2.md](vendor-v2.2.2.md) — the new `tree` bubble, textarea
@@ -45,6 +45,12 @@ selection/copy, and the remaining component deltas.
   upstream `testdata/TestSizing/*.golden` snapshots compared byte-for-byte. The
   model's unexported state is reached through a spec-local reopen
   (`parity_visible_lines`, `parity_lines=`, …), so the public API is unchanged.
+- **Fuzzy filtering is now oracle-checked.** The port re-implements
+  `sahilm/fuzzy` rather than taking a shard, and the docs only claimed "matches
+  Go for tested inputs". `spec/list_filter_spec.cr` now pins the result order
+  and matched indexes for a corpus against `sahilm/fuzzy` v0.1.3 (the pinned
+  version) — sorted and unsorted, with separators, camel case, case folding and
+  a multi-byte title — and the port matches it exactly.
 - **Duration formatting is Go's `time.Duration.String`.** timer and stopwatch
   each carried their own `format_duration`, which printed `us` instead of Go's
   `µs` and only handled exact µs/ms multiples (`1.5ms` came out as `1500us`).
@@ -87,7 +93,7 @@ selection/copy, and the remaining component deltas.
 
 - **Upstream:** `charmbracelet/bubbles` v2.2.2 at `0c1a491` (`vendor/bubbles`).
 - **Last commit:** `89b41c8` (release assets); tag `v2.2.2`.
-- **Gates:** `crystal spec` 353 / 0 failures / 4 pending (~1 min wall time until
+- **Gates:** `crystal spec` 355 / 0 failures / 4 pending (~1 min wall time until
   `lib_issues/ansi.1.md` is fixed); `ameba` 0 findings;
   `crystal tool format --check` clean; source parity 532; test parity 206;
   port inventory 532 source / 804 total rows; `shards install` and `check`

@@ -60,13 +60,15 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | spinner | 1 | 3 | ✅ Ported |
 | tree | 8 | 10 | ✅ Ported (new in v2.2.2) |
 
-**Total: 353 examples, 0 failures, 4 pending** (pending = skipped in upstream
+**Total: 355 examples, 0 failures, 4 pending** (pending = skipped in upstream
 Go)
 
 ## Known Deviations
 
 - **Fuzzy matching**: Crystal implements its own fuzzy search algorithm instead
-  of importing `sahilm/fuzzy`. Behavior matches Go for tested inputs.
+  of importing `sahilm/fuzzy`. `spec/list_filter_spec.cr` pins the result order
+  and matched indexes for a differential corpus against `sahilm/fuzzy` v0.1.3
+  (the version `vendor/bubbles` pins), sorted and unsorted.
 
 ## Verification Commands
 
