@@ -70,8 +70,10 @@ selection/copy, and the remaining component deltas.
   walk 99 KB of katakana). The shard now segments a bounded chunk once and
   hands out every cluster the window can vouch for. With the patch in
   `lib/ansi`, `TestSizing` drops from tens of seconds to milliseconds and the
-  whole `bubbles` suite runs in ~2 s instead of ~30 s. **`bubbles` still pins
-  `4625557`**: bump `shard.yml`/`shard.lock` once the branch lands on `main`.
+  whole `bubbles` suite runs in ~2 s instead of ~30 s. The fix is on `ansi`
+  `main` (`4840b70`) and `shards update ansi` now resolves it; the commit is
+  recorded in the local `shard.lock` only (the lock is not committed for a
+  library shard).
 
 **Next up (in order):**
 

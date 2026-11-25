@@ -2,7 +2,7 @@
 
 **Issue ID:** ansi.1
 **Priority:** High
-**Status:** FIXED on `fix/linear-grapheme-walk` (`ansi` 4840b70)
+**Status:** FIXED in `ansi` `4840b70` (on `main`)
 **Component:** `lib/ansi/src/width.cr` (`Ansi.string_width`,
 `Ansi.each_grapheme_cluster`), plus the `cut`/`truncate`/`wrap` callers
 **Related to:** viewport/textarea/list rendering speed, and the new viewport
@@ -10,13 +10,14 @@ golden parity specs
 
 ## Status
 
-Fixed on the `ansi` branch `fix/linear-grapheme-walk` (commit `4840b70`).
+Fixed in `ansi` `4840b70`, merged to `main`.
 Every walker segments a bounded 128-byte chunk once (`ClusterWalk` /
 `next_cluster`) instead of copying and segmenting the rest of the buffer per
 cluster, and `truncate`/`wrap`/`cut` take the same walk. A 99 KB katakana
 string went from 793 ms to 65 ms in `string_width`, 4.8 s to 94 ms in
-`each_grapheme_cluster` and 1.6 s to 113 ms in `cut`/`truncate`; `bubbles`'
-own suite drops from ~30 s to ~2 s with the patch in `lib/ansi`.
+`each_grapheme_cluster` and 1.6 s to 113 ms in `cut`/`truncate`. With the fix
+pinned (`shards update ansi`), `bubbles`' own suite drops from ~30 s to ~3 s
+and the viewport golden group (`TestSizing`) from tens of seconds to ~60 ms.
 
 Remaining cost is `TextSegment.graphemes` itself, which builds a char->byte
 index per call (~2 µs per CJK code point); a linear segmenter would bring
