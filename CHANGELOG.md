@@ -13,6 +13,11 @@ Changes are grouped by release date and category. Only user-facing changes are i
   returns `PasteErrMsg` when the read fails, as upstream does.
 
 ### Changed
+- **Duration formatting matches Go** — timer and stopwatch used a simplified
+  formatter that printed `us` instead of `µs` and only handled exact
+  microsecond/millisecond multiples (`1.5ms` rendered as `1500us`). Both now
+  use Go's `time.Duration.String` rules (`1.5ms`, `999.999µs`, `1h0m0s`,
+  `-1.5s`), shared through `Bubbles::Internal::Duration`.
 - **Spinner frame intervals** — the built-in spinners derive their interval with
   `time.Second / N` upstream (83.333 ms for `MiniDot`, 142.857 for
   `Points`/`Meter`, 333.333 for `Monkey`/`Hamburger`/`Ellipsis`); the port had

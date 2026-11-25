@@ -35,8 +35,8 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | `cursor/` | `src/bubbles/cursor.cr` | ✅ Ported | 25 | v2.1.1 |
 | `key/` | `src/bubbles/key.cr` | ✅ Ported | 12 | v2.1.1 |
 | `paginator/` | `src/bubbles/paginator.cr` | ✅ Ported | 11 | v2.2.2 delta |
-| `timer/` | `src/bubbles/timer.cr` | ✅ Ported | 20 | v2.2.2 delta |
-| `stopwatch/` | `src/bubbles/stopwatch.cr` | ✅ Ported | 14 | v2.2.2 delta |
+| `timer/` | `src/bubbles/timer.cr` | ✅ Ported | 20 | v2.2.2 delta — Go duration formatting |
+| `stopwatch/` | `src/bubbles/stopwatch.cr` | ✅ Ported | 14 | v2.2.2 delta — Go duration formatting |
 | `table/` | `src/bubbles/table.cr` | ✅ Ported | 34 | v2.2.2 delta |
 | `tree/` | `src/bubbles/tree.cr` | ✅ Ported | 10 | New in v2.2.2 — upstream goldens match |
 
@@ -60,13 +60,11 @@ keep their v2.1.1 note; everything else is aligned to the current pin.
 | spinner | 1 | 3 | ✅ Ported |
 | tree | 8 | 10 | ✅ Ported (new in v2.2.2) |
 
-**Total: 352 examples, 0 failures, 4 pending** (pending = skipped in upstream
+**Total: 353 examples, 0 failures, 4 pending** (pending = skipped in upstream
 Go)
 
 ## Known Deviations
 
-- **Stopwatch microsecond symbol**: Crystal renders `"us"` (ASCII) instead of
-  Go's `"µs"` (micro sign, U+00B5) in `format_duration`.
 - **Fuzzy matching**: Crystal implements its own fuzzy search algorithm instead
   of importing `sahilm/fuzzy`. Behavior matches Go for tested inputs.
 
