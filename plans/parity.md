@@ -13,8 +13,11 @@ selection/copy, and the remaining component deltas.
 
 - **Released:** `v2.2.2`, tag matching upstream `charmbracelet/bubbles`
   v2.2.2 (`0c1a491`). The tag includes the tree bubble, textarea
-  selection/copy, all v2.2.2 component deltas, the viewport highlight fix, and
-  locally recorded GIFs.
+  selection/copy, all v2.2.2 component deltas, the viewport highlight fix,
+  locally recorded GIFs, and the post-release fixes folded into the same tag on
+  2026-11-28 (textarea layout cost, Go duration and spinner timing, clipboard
+  paste, help separator bytes). Upstream has not tagged anything newer, so the
+  release number stays aligned with it.
 - **Dependency stack verified:** ultraviolet **1.1.11**, ansi **`bd66c99`**
   (the walk fix plus a vendored uax29 grapheme splitter, which drops the
   `textseg` requirement from this path; `1.1.11` is the ultraviolet release the
@@ -152,8 +155,9 @@ selection/copy, and the remaining component deltas.
    `docs/assets/README.md` if the tape mapping changes.
 
 - **Upstream:** `charmbracelet/bubbles` v2.2.2 at `0c1a491` (`vendor/bubbles`).
-- **Last commit:** `bc61c02` (textarea layout cost), followed by the parity
-  ledger refresh; tag `v2.2.2`.
+- **Last commit:** the 2026-11-28 release refresh (textarea layout cost,
+  parity ledgers, shard write-ups, bubbletea 2.1.2 / lipgloss 2.1.1); tag
+  `v2.2.2` moved onto it.
 - **Gates:** `crystal spec` 358 / 0 failures / 4 pending (~2 s, ~30 s on the
   pinned `ansi`); `ameba` 0 findings;
   `crystal tool format --check` clean; source parity 532 `mapped`; test parity

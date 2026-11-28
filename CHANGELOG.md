@@ -4,7 +4,16 @@ All notable user-facing changes to this project will be documented in this file.
 
 Changes are grouped by release date and category. Only user-facing changes are included — internal refactors, test updates, and CI changes are omitted.
 
-## [Unreleased]
+## [2.2.2] - 2026-11-28
+
+Release aligned with upstream `charmbracelet/bubbles` **v2.2.2** (`0c1a491`).
+
+### Added
+- **Tree bubble** — ports the new `v2.2.2` `tree` component (`Node`, `Model`,
+  key map, styles, help/viewport integration) with both upstream goldens.
+- **Textarea selection, copy, and grapheme cursor** — drag and keyboard
+  selection, clipboard copy, grapheme-aware navigation/deletion/wrapping, and
+  the v2.2.2 key bindings.
 
 ### Fixed
 - **Help separator colours** — `Color("0")`–`Color("15")` are ANSI colours, and
@@ -18,6 +27,20 @@ Changes are grouped by release date and category. Only user-facing changes are i
   so the `ctrl+v` binding silently pasted nothing. It now reads the system
   clipboard through `EasyClip` (this port's `atotto/clipboard` equivalent) and
   returns `PasteErrMsg` when the read fails, as upstream does.
+- **Viewport highlight offsets** — `parse_matches` advanced the remaining
+  content by byte count using character indices, so highlights after any
+  multi-byte text landed on the wrong cells. Slicing is now byte-based, with
+  regression tests for multi-byte and ANSI+multi-byte prefixes.
+- **v2.2.2 component deltas** — timer/stopwatch wall-clock timing and debounce,
+  filepicker and table viewport guards, help column padding, list filter/index
+  fixes, viewport frame-aware scrolling and ANSI highlights, paginator guards,
+  progress NaN clamping, and textinput suggestion/paste fixes.
+- **Textarea prompt styling** — `prompt_view` now applies the prompt style
+  internally for every line, including placeholder filler lines, even when no
+  prompt function is set. Completes the upstream v2.1.1 fix
+  (`charmbracelet/bubbles` commit `d2b2217`); the earlier port removed the
+  call-site renders without moving the render into `prompt_view`, so prompts
+  stayed unstyled whenever `prompt_func` was nil.
 
 ### Changed
 - **Textarea layout cost** — typing into a document re-measured and re-segmented
@@ -42,35 +65,6 @@ Changes are grouped by release date and category. Only user-facing changes are i
   `Lipgloss::Color | Lipgloss::NoColor` (strings are still accepted by the
   initializer and setter), matching Go's `tea.CursorShape` and
   `lipgloss.TerminalColor`.
-
-## [2.2.2] - 2026-11-24
-
-Release aligned with upstream `charmbracelet/bubbles` **v2.2.2** (`0c1a491`).
-
-### Added
-- **Tree bubble** — ports the new `v2.2.2` `tree` component (`Node`, `Model`,
-  key map, styles, help/viewport integration) with both upstream goldens.
-- **Textarea selection, copy, and grapheme cursor** — drag and keyboard
-  selection, clipboard copy, grapheme-aware navigation/deletion/wrapping, and
-  the v2.2.2 key bindings.
-
-### Fixed
-- **Viewport highlight offsets** — `parse_matches` advanced the remaining
-  content by byte count using character indices, so highlights after any
-  multi-byte text landed on the wrong cells. Slicing is now byte-based, with
-  regression tests for multi-byte and ANSI+multi-byte prefixes.
-- **v2.2.2 component deltas** — timer/stopwatch wall-clock timing and debounce,
-  filepicker and table viewport guards, help column padding, list filter/index
-  fixes, viewport frame-aware scrolling and ANSI highlights, paginator guards,
-  progress NaN clamping, and textinput suggestion/paste fixes.
-- **Textarea prompt styling** — `prompt_view` now applies the prompt style
-  internally for every line, including placeholder filler lines, even when no
-  prompt function is set. Completes the upstream v2.1.1 fix
-  (`charmbracelet/bubbles` commit `d2b2217`); the earlier port removed the
-  call-site renders without moving the render into `prompt_view`, so prompts
-  stayed unstyled whenever `prompt_func` was nil.
-
-### Changed
 - Vendor submodule updated from v2.1.1 (`d2b2217`) to v2.2.2 (`0c1a491`);
   parity manifests and the ledger were refreshed with the
   `cross-language-crystal-parity` skill.
@@ -79,7 +73,11 @@ Release aligned with upstream `charmbracelet/bubbles` **v2.2.2** (`0c1a491`).
 - `golden` is declared as a development dependency.
 
 ### Notes
-- 335 examples, 0 failures, 4 pending (skipped in upstream Go).
+- 358 examples, 0 failures, 4 pending (upstream skips or reports them flaky).
+- Verified with bubbletea **2.1.2**, lipgloss **2.1.1**, ultraviolet **1.1.11**
+  and ansi **`bd66c99`** (the versions `shards install` resolves today); the
+  indexes are regenerated from the pin, so the ledgers are baseline-scoped
+  rather than append-only.
 - Port inventory: 735 ported, 3 skipped (intentional upstream skips), 0
   missing.
 
