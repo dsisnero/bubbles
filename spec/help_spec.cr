@@ -66,9 +66,10 @@ describe Bubbles::Help do
     ]
 
     rendered = m.full_help_view(kb)
-    # Lipgloss renders the ANSI green background as truecolor; the point is
-    # that the separator style covers the padding spaces on every row.
-    rendered.should contain("48;2;0;205;0m   ")
+    # The upstream test asserts these exact bytes
+    # (vendor/bubbles/help/help_test.go:64): `Color("2")` is an ANSIColor, so
+    # Go emits the classic green background, not truecolor.
+    rendered.should contain("\e[30;42m   ")
   end
 
   # Go: TestFullHelpStylesColumnPaddingSkipsDisabledBindings

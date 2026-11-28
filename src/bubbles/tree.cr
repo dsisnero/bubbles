@@ -318,7 +318,7 @@ module Bubbles
         v = get_style.render(@tree.value)
         return v unless @is_root
 
-        Lipgloss::Style.join_horizontal(Lipgloss::Position::Top, indicator, v)
+        Lipgloss.join_horizontal(Lipgloss::Position::Top, indicator, v)
       end
 
       def value=(value : String)
@@ -735,7 +735,7 @@ module Bubbles
           .max_width(@width)
           .render(@root.to_s)
         @viewport.set_content(
-          Lipgloss::Style.join_horizontal(Lipgloss::Position::Top, cursor, tree_view)
+          Lipgloss.join_horizontal(Lipgloss::Position::Top, cursor, tree_view)
         )
 
         # If this is the initial render, make sure we show the root node.
@@ -885,7 +885,7 @@ module Bubbles
           cursor[node.line_offset] = @cursor_character if node.line_offset < cursor.size
         end
         @styles.cursor_style.render(
-          Lipgloss::Style.join_vertical(Lipgloss::Position::Left, cursor)
+          Lipgloss.join_vertical(Lipgloss::Position::Left, cursor)
         )
       end
 
@@ -965,7 +965,7 @@ module Bubbles
         raw = @root.given_value
         display = raw.is_a?(String) ? Ansi.strip(raw) : raw.to_s
         root_line = root_style_value.render(display)
-        root_line = Lipgloss::Style.join_horizontal(
+        root_line = Lipgloss.join_horizontal(
           Lipgloss::Position::Left,
           @root.indicator,
           root_line

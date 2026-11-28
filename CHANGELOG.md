@@ -7,6 +7,13 @@ Changes are grouped by release date and category. Only user-facing changes are i
 ## [Unreleased]
 
 ### Fixed
+- **Help separator colours** — `Color("0")`–`Color("15")` are ANSI colours, and
+  lipgloss 2.1.1 now renders them as the classic SGR codes instead of expanding
+  them to truecolor, matching Go. The full-help separator padding therefore
+  emits `\e[30;42m   ` (the byte string `vendor/bubbles/help/help_test.go:64`
+  checks) rather than `48;2;0;205;0`. `spec/help_spec.cr` asserts the Go bytes.
+  The same fix keeps 256-colour values as 256-colour (`Indexed 240` →
+  `\e[38;5;240m`).
 - **Textarea clipboard paste** — `Textarea.paste` returned an empty `PasteMsg`,
   so the `ctrl+v` binding silently pasted nothing. It now reads the system
   clipboard through `EasyClip` (this port's `atotto/clipboard` equivalent) and

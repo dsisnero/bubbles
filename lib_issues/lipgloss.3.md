@@ -10,12 +10,12 @@ problems)
   accepts both, so consumers no longer hand-convert with
   `Lipgloss::Color.rgb(r, g, b)`.
 
-One colour gap is still open in this shard, tracked where it was found:
-`bubbletea.cr/shards_issues/lipgloss.1.md` — under an active colour profile an
-indexed colour is emitted as truecolor (`Indexed 240` → `\e[38;2;88;88;88m`)
-where Go emits `\e[38;5;240m`. The specs here capture with `NoTTY`, so it does
-not affect the component goldens; it would show up in bytes for anything that
-renders with a profile selected.
+One colour gap was still open when this file was last rewritten, and it is now
+fixed as well: on lipgloss **2.1.1** an indexed colour keeps its 256-colour
+sequence instead of being expanded to truecolor — `Indexed 240` renders
+`\e[38;5;240m`, and `Color("2")` renders the classic `\e[42m`, which is exactly
+what Go's `termenv`-backed lipgloss emits. `spec/help_spec.cr` pins that byte
+string against `vendor/bubbles/help/help_test.go:64`.
 
 The original analysis follows.
 

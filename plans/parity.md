@@ -18,15 +18,26 @@ selection/copy, and the remaining component deltas.
 - **Dependency stack verified:** ultraviolet **1.1.11**, ansi **`bd66c99`**
   (the walk fix plus a vendored uax29 grapheme splitter, which drops the
   `textseg` requirement from this path; `1.1.11` is the ultraviolet release the
-  `bubbletea.cr` pin resolves to), colorprofile 0.1.1, lipgloss 2.0.1,
-  harmonica 0.8.0, nucleoc `2c8222`, similar `52cfbb2`, bubbletea 2.0.6, and
-  `dsisnero/terminfo` 0.8.2 (the old `docelic/terminfo` repository is gone).
+  `bubbletea.cr` pin resolves to), colorprofile 0.1.1, lipgloss **2.1.1**,
+  harmonica 0.8.0, nucleoc `2c8222`, similar `52cfbb2`, bubbletea **2.1.2**,
+  and `dsisnero/terminfo` 0.8.2 (the old `docelic/terminfo` repository is gone).
   `shards install` succeeds from scratch with this stack and the suite is green
   on it.
+- **Consumes the `bubbletea` v2.1.2 port.** `shards update` now resolves
+  bubbletea 2.1.2 (renderer parks its ticker while idle; redraw decisions for
+  empty/tall/resized views) and pulls lipgloss 2.1.1 with it. The component
+  suite is green on both: 358 examples, 4 pending. One spec had to move —
+  `spec/help_spec.cr`'s separator-padding case had baked in lipgloss's old
+  indexed-colour bug (truecolor `48;2;0;205;0`); it now asserts Go's exact bytes
+  `\e[30;42m   `, the same string `vendor/bubbles/help/help_test.go:64` checks.
+  lipgloss 2.1.1 also removed the `Lipgloss::Style.join_horizontal` /
+  `join_vertical` aliases, so `tree` now calls the module functions
+  (`Lipgloss.join_*`), which is what Go's `lipgloss.Join*` are.
 - **Consumer:** `bubbletea-examples` (under `bubbletea.cr/`) pins
   `bubbles: tag: v2.2.2`, records its README GIFs from our Crystal examples
   (`make gifs`), and is on the same ultraviolet/ansi pair (1.1.11, `bd66c99`)
-  with lipgloss 2.0.4. Its suite is green with 8
+  with lipgloss 2.0.4; it has not moved to the 2.1.2 runtime yet (its lock is an
+  untagged `bubbletea.cr` commit). Its suite is green with 8
   pending specs: all five approximation examples landed since the release, and
   what is left is `canvas` (needs the `teatest` dev shard), `chat` and
   `colorprofile` (golden fixtures never generated), and the four documented
@@ -114,10 +125,10 @@ selection/copy, and the remaining component deltas.
   upstream goldens, and the crash it chased was `Table.with_styles` here, not
   the shard. `lipgloss.2.md` (the `blend1d` call shape) and `lipgloss.3.md`
   (reset code `\e[m`, `RGBAColor` → `Color`) are both fixed in lipgloss 2.0.x —
-  verified against the installed shard. One shard gap remains and is tracked in
-  `bubbletea.cr` instead of duplicated here: an indexed colour renders as
-  truecolor under an active profile. `NoTTY` captures hide it, so no component
-  golden is affected.
+  verified against the installed shard. The last gap those files tracked, an
+  indexed colour rendering as truecolor, is fixed too: on lipgloss 2.1.1
+  `Indexed 240` renders `\e[38;5;240m` and `Color("2")` renders the classic
+  `\e[42m`, both as Go does. No shard write-up is left open.
 
 **Next up (in order):**
 
