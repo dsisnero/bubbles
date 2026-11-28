@@ -106,7 +106,7 @@ selection/copy, and the remaining component deltas.
   50 keystrokes: 12 s → 0.11 s at 100 lines, 71 s → 2.3 s at 800 lines;
   `set_value` at 800 lines 354 ms → 19 ms. Table, list and viewport were
   measured at the same time and scale linearly.
-- **`ansi` quadratic walk fixed** (`lib_issues/ansi.1.md`, `ansi` commit
+- **`ansi` quadratic walk fixed** (`lib_issues/ansi.1.fixed.md`, `ansi` commit
   `4840b70` on `fix/linear-grapheme-walk`) — every walker copied and
   re-segmented the rest of the buffer once per cluster, so non-ASCII text was
   quadratic (the pinned build took ~50 s for 8 KB in the worst case, 4.8 s to
@@ -118,15 +118,21 @@ selection/copy, and the remaining component deltas.
   splitter: 99 KB of katakana now measures in 12-17 ms (was 793 ms), walks in
   31-43 ms (was 4.8 s), and the shard's own suite is 543 examples in 0.4 s.
   Both fixes are in the current pin (`bd66c99`).
-- **The other four shard write-ups are closed out.** `lib_issues/bubbletea.1.md`
-  asked for Go's multi-rune `Tea::Key.text`; the shard now has Go's key shape,
-  `convert_uv_key` copies the whole text, and textinput inserts every rune of
-  it (no spec feeds a multi-rune key yet, so the coverage is the remaining gap,
-  not the behaviour). `lib_issues/lipgloss.1.md` tracked table/viewport parity
-  gaps around lipgloss; `TestModel_RenderRow_AnsiWidth`,
-  `TestTableAlignment` and `TestModel_View` are ported and green against the
-  upstream goldens, and the crash it chased was `Table.with_styles` here, not
-  the shard. `lipgloss.2.md` (the `blend1d` call shape) and `lipgloss.3.md`
+- **Shard write-ups are renamed when the fix lands.** A file under
+  `lib_issues/` is named `<shard>.<n>.md` while the gap is open and
+  `<shard>.<n>.fixed.md` once the shard ships the fix (or the gap turns out to
+  be ours); the `Status:` line at the top says which shard version carries it.
+  Nothing in this tree is open today — all five are `*.fixed.md`.
+- **The other four shard write-ups are closed out.**
+  `lib_issues/bubbletea.1.fixed.md` asked for Go's multi-rune `Tea::Key.text`;
+  the shard now has Go's key shape, `convert_uv_key` copies the whole text, and
+  textinput inserts every rune of it (no spec feeds a multi-rune key yet, so the
+  coverage is the remaining gap, not the behaviour).
+  `lib_issues/lipgloss.1.fixed.md` tracked table/viewport parity gaps around
+  lipgloss; `TestModel_RenderRow_AnsiWidth`, `TestTableAlignment` and
+  `TestModel_View` are ported and green against the upstream goldens, and the
+  crash it chased was `Table.with_styles` here, not the shard.
+  `lipgloss.2.fixed.md` (the `blend1d` call shape) and `lipgloss.3.fixed.md`
   (reset code `\e[m`, `RGBAColor` → `Color`) are both fixed in lipgloss 2.0.x —
   verified against the installed shard. The last gap those files tracked, an
   indexed colour rendering as truecolor, is fixed too: on lipgloss 2.1.1

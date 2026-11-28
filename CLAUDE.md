@@ -67,7 +67,8 @@ bash scripts/check_go_port_inventory.sh
 - **Parity ledgers**: `plans/inventory/` — source, tests and the combined port
   inventory; each file carries a `# baseline=` header naming its upstream commit
 - **Shard issues**: `lib_issues/` — write-ups for fixes that live in a
-  dependency shard rather than here
+  dependency shard rather than here; rename `<shard>.<n>.md` to
+  `<shard>.<n>.fixed.md` when the fix ships
 
 ## Debugging
 
