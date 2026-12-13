@@ -875,7 +875,7 @@ module Bubbles
       end
 
       # Init returns the initial command(s) for the model.
-      def init : Tea::Cmd
+      def init : Tea::Cmd?
         nil
       end
 

@@ -184,7 +184,7 @@ module Bubbles
         copy
       end
 
-      def init : Tea::Cmd
+      def init : Tea::Cmd?
         nil
       end
 

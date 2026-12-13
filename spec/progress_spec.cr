@@ -63,3 +63,9 @@ describe Bubbles::Progress do
     end
   end
 end
+
+describe Bubbles::Progress do
+  it "allows no initial command" do
+    Bubbles::Progress.new.init.should be_nil
+  end
+end

@@ -362,3 +362,9 @@ describe Bubbles::TextInput do
     m.value.should eq("hello")
   end
 end
+
+describe "init" do
+  it "allows no initial command" do
+    Bubbles::TextInput.new.init.should be_nil
+  end
+end
